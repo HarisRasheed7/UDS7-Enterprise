@@ -226,6 +226,20 @@ export const ROUTE_CATALOG = Object.freeze([
     ]
   },
   {
+    path: '/expenses',
+    title: 'Expense Management & Reimbursements',
+    section: 'Operations',
+    description:
+      'Expense categories, cost centers, claims, mileage, receipt verification, employee advances, reimbursements, and GL reconciliation.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: [
+      'finance.expenses.view',
+      'finance.expenses.claim_manage',
+      'finance.expenses.reimburse'
+    ]
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',

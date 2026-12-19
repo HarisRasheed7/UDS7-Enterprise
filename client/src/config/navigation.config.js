@@ -210,6 +210,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-expenses',
+        label: 'Expense Management',
+        href: '/expenses',
+        shortCode: 'EX',
+        description:
+          'Expense claims, mileage, receipts, employee advances, reimbursements, cost centers, and GL reconciliation',
+        anyPermissions: [
+          PERMISSIONS.FINANCE_EXPENSES_VIEW,
+          PERMISSIONS.FINANCE_EXPENSES_CLAIM_MANAGE,
+          PERMISSIONS.FINANCE_EXPENSES_REIMBURSE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',

@@ -23,3 +23,4 @@ export * as accountingService from './accountingService';
 export * as arService from './arService';
 export * as apService from './apService';
 export * as bankingService from './bankingService';
+export * as expenseService from './expenseService';
