@@ -576,6 +576,25 @@ function buildCommandCenterCatalog() {
       href: '/expenses',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.FINANCE_EXPENSES_CLAIM_MANAGE
+    },
+    {
+      id: 'action-open-budgeting',
+      kind: 'NAVIGATION',
+      label: 'Open Budgeting & Cost Controls',
+      description:
+        'Manage multi-dimensional budgets, versions, WARN/BLOCK policies, Actual-vs-Budget variance, and forecast scenarios',
+      href: '/budgeting',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.FINANCE_BUDGETING_VIEW
+    },
+    {
+      id: 'action-create-budget',
+      kind: 'QUICK_CREATE',
+      label: 'Create Budget Baseline',
+      description: 'Configure a new annual, departmental, cost-center, or project budget baseline',
+      href: '/budgeting',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.FINANCE_BUDGETING_MANAGE
     }
   ];
 }
