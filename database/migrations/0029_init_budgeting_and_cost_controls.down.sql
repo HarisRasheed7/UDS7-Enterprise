@@ -26,3 +26,4 @@ WHERE permission_id IN (
 );
 
 DELETE FROM permissions WHERE code LIKE 'finance.budgeting.%';
+

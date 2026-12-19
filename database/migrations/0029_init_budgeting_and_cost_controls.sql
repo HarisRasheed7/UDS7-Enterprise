@@ -537,3 +537,4 @@ CREATE POLICY tenant_isolation_budget_idempotency_records ON budget_idempotency_
   WITH CHECK (organization_id = app.current_organization_id());
 
 GRANT SELECT, INSERT ON budget_idempotency_records TO erp_app_runtime;
+
