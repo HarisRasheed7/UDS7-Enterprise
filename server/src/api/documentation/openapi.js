@@ -3313,6 +3313,108 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'Expense-to-GL reconciliation summary' } }
         }
+      },
+      '/budgeting/policies': {
+        get: {
+          summary: 'List explicit WARN/BLOCK budget control policies and threshold percentages',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Budget control policies returned' } }
+        },
+        post: {
+          summary: 'Create explicit WARN/BLOCK budget control policy',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Budget control policy created' } }
+        }
+      },
+      '/budgeting/budgets': {
+        get: {
+          summary: 'List multi-dimensional budgets (annual, departmental, cost center, project)',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Budgets returned' } }
+        },
+        post: {
+          summary: 'Create a multi-dimensional budget and baseline version v1',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Budget created' } }
+        }
+      },
+      '/budgeting/budgets/{id}/revisions': {
+        post: {
+          summary: 'Create controlled budget revision version without mutating approved baselines',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Budget revision created' } }
+        }
+      },
+      '/budgeting/versions/{id}/submit': {
+        post: {
+          summary: 'Submit a draft/returned budget version for approval',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Budget version submitted' } }
+        }
+      },
+      '/budgeting/versions/{id}/decide': {
+        post: {
+          summary: 'Approve, return, or reject a submitted budget version (SoD enforced)',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Budget version decision recorded' } }
+        }
+      },
+      '/budgeting/versions/{id}/activate': {
+        post: {
+          summary: 'Activate an approved budget version for live control enforcement',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Budget version activated' } }
+        }
+      },
+      '/budgeting/check': {
+        post: {
+          summary:
+            'Evaluate threshold policy and optionally record traceable commitment/consumption',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: {
+            200: { description: 'Budget threshold check evaluated' },
+            422: { description: 'BUDGET_EXCEEDED under BLOCK policy enforcement' }
+          }
+        }
+      },
+      '/budgeting/variance': {
+        get: {
+          summary: 'Compute Actual-vs-Budget variance from posted GL and Expense ledgers',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Actual-vs-budget variance report' } }
+        }
+      },
+      '/budgeting/variance/export': {
+        get: {
+          summary: 'Export Actual-vs-Budget variance dataset to CSV (audited)',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV export downloaded' } }
+        }
+      },
+      '/budgeting/forecasts': {
+        get: {
+          summary: 'List budget forecast scenarios',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Forecasts returned' } }
+        },
+        post: {
+          summary: 'Create a forecast scenario (Baseline, Optimistic, Conservative, Custom)',
+          tags: ['Budgeting & Cost Controls'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Forecast scenario created' } }
+        }
       }
     }
   };
