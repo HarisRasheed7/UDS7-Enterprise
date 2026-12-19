@@ -44,6 +44,9 @@ const apReportingSchemas = require('./contracts/apReportingSchemas');
 const bankingAccountSchemas = require('./contracts/bankingAccountSchemas');
 const bankingTransactionSchemas = require('./contracts/bankingTransactionSchemas');
 const bankingReconciliationSchemas = require('./contracts/bankingReconciliationSchemas');
+const expenseSetupSchemas = require('./contracts/expenseSetupSchemas');
+const expenseClaimSchemas = require('./contracts/expenseClaimSchemas');
+const expenseReimbursementSchemas = require('./contracts/expenseReimbursementSchemas');
 
 module.exports = {
   HTTP_STATUS,
@@ -87,5 +90,8 @@ module.exports = {
   ...apReportingSchemas,
   ...bankingAccountSchemas,
   ...bankingTransactionSchemas,
-  ...bankingReconciliationSchemas
+  ...bankingReconciliationSchemas,
+  ...expenseSetupSchemas,
+  ...expenseClaimSchemas,
+  ...expenseReimbursementSchemas
 };
