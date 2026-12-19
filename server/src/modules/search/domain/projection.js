@@ -557,6 +557,25 @@ function buildCommandCenterCatalog() {
       href: '/banking',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.FINANCE_BANKING_TX_CREATE
+    },
+    {
+      id: 'action-open-expenses',
+      kind: 'NAVIGATION',
+      label: 'Open Expense Management & Reimbursements',
+      description:
+        'Manage expense claims, mileage, receipts, employee advances, reimbursements, and GL reconciliation',
+      href: '/expenses',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.FINANCE_EXPENSES_VIEW
+    },
+    {
+      id: 'action-create-expense-claim',
+      kind: 'QUICK_CREATE',
+      label: 'Submit Expense Claim',
+      description: 'Create and submit an expense or mileage claim with category caps and receipts',
+      href: '/expenses',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.FINANCE_EXPENSES_CLAIM_MANAGE
     }
   ];
 }

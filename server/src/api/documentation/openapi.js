@@ -3188,6 +3188,131 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'Cash position and GL reconciliation report' } }
         }
+      },
+      '/expenses/settings': {
+        get: {
+          summary:
+            'Get Expense control settings (GL accounts, receipt thresholds, policy enforcement)',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense control settings returned' } }
+        },
+        put: {
+          summary: 'Upsert Expense control settings and GL clearing/expense accounts',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense control settings saved' } }
+        }
+      },
+      '/expenses/categories': {
+        get: {
+          summary: 'List expense categories, mileage rates, GL mappings, and caps',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense categories returned' } }
+        },
+        post: {
+          summary: 'Create expense category with policy limits and GL account',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Expense category created' } }
+        }
+      },
+      '/expenses/cost-centers': {
+        get: {
+          summary: 'List cost centers, departments, and projects with expense spend tracking',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Cost centers returned' } }
+        },
+        post: {
+          summary: 'Create expense cost center or project budget dimension',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Cost center created' } }
+        }
+      },
+      '/expenses/claims': {
+        get: {
+          summary: 'List expense claims, mileage claims, and corporate expense submissions',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense claims returned' } }
+        },
+        post: {
+          summary: 'Create or submit an idempotent expense claim with receipt/policy validation',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Expense claim created' } }
+        }
+      },
+      '/expenses/claims/{id}/decide': {
+        post: {
+          summary: 'Approve, return, or reject a submitted expense claim (SoD enforced)',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense claim decision applied' } }
+        }
+      },
+      '/expenses/claims/{id}/recall': {
+        post: {
+          summary: 'Controlled recall of an approved unposted expense claim for resubmission',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense claim recalled for resubmission' } }
+        }
+      },
+      '/expenses/claims/{id}/post': {
+        post: {
+          summary: 'Post approved expense claim to General Ledger',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense claim posted to GL' } }
+        }
+      },
+      '/expenses/claims/{id}/reverse': {
+        post: {
+          summary: 'Reverse posted expense claim, GL journal, and cost center spend',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense claim reversed' } }
+        }
+      },
+      '/expenses/advances': {
+        get: {
+          summary: 'List employee expense advances and unapplied balances',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Advances returned' } }
+        },
+        post: {
+          summary: 'Issue and disburse an employee expense advance',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Advance disbursed' } }
+        }
+      },
+      '/expenses/reimbursements': {
+        get: {
+          summary: 'List released expense reimbursements and bank disbursements',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Reimbursements returned' } }
+        },
+        post: {
+          summary: 'Release expense reimbursement (3-way SoD enforced) and record GL/bank movement',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Reimbursement posted' } }
+        }
+      },
+      '/expenses/reconcile': {
+        get: {
+          summary: 'Reconcile Expense clearing subledger against General Ledger control account',
+          tags: ['Expense Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense-to-GL reconciliation summary' } }
+        }
       }
     }
   };

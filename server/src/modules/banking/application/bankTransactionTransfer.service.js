@@ -302,6 +302,108 @@ async function approveAndPostBankTransaction({
   });
 }
 
+async function createAndPostLinkedBankMovementInTx(client, tenantContext, payload, context = {}) {
+  const orgId = tenantContext.organizationId;
+  const account = await repo.findBankAccountById(client, orgId, payload.bankAccountId, true);
+  if (!account) throw new NotFoundError('Cash/Bank account was not found.');
+  if (!account.is_active) {
+    throw new BusinessRuleError(`Cash/Bank account ${account.account_code} is inactive.`);
+  }
+
+  const direction = domain.resolveTxDirection(
+    payload.txType || 'DISBURSEMENT',
+    payload.direction || 'OUTFLOW'
+  );
+  const exchangeRate = payload.exchangeRate || '1.00000000';
+  const functionalAmount = formatMoney(toDecimal(payload.amount).times(exchangeRate));
+  const txNumber = await repo.allocateSequenceNumber(client, orgId, 'BANK_TX', 'BTX');
+
+  const draft = await repo.insertBankTransaction(client, {
+    organizationId: orgId,
+    companyId: payload.companyId || account.company_id || tenantContext.companyId || null,
+    branchId: payload.branchId || account.branch_id || tenantContext.branchId || null,
+    bankAccountId: account.id,
+    txNumber,
+    txType: payload.txType || 'DISBURSEMENT',
+    direction,
+    txDate: payload.txDate,
+    valueDate: payload.valueDate || payload.txDate,
+    currencyCode: payload.currencyCode || account.currency_code || 'PKR',
+    functionalCurrency:
+      payload.functionalCurrency || payload.currencyCode || account.currency_code || 'PKR',
+    exchangeRate,
+    amount: payload.amount,
+    functionalAmount,
+    offsetGlAccountId: payload.offsetGlAccountId,
+    referenceNumber: payload.referenceNumber || null,
+    counterpartyName: payload.counterpartyName || null,
+    description: payload.description,
+    status: 'PENDING_APPROVAL',
+    idempotencyKey: payload.idempotencyKey || null,
+    actorUserId: tenantContext.userId
+  });
+
+  return postBankTransactionInTx(client, tenantContext, draft, context);
+}
+
+async function reverseBankTransactionInTx(client, tenantContext, txId, payload = {}, context = {}) {
+  const orgId = tenantContext.organizationId;
+  const tx = await repo.findBankTransactionById(client, orgId, txId, true);
+  if (!tx) throw new NotFoundError('Bank transaction was not found.');
+  assertVersion(tx.version, payload.expectedVersion, 'bank transaction');
+  domain.assertTransactionTransitionAllowed(tx, ['POSTED'], 'reverse');
+
+  const account = await repo.findBankAccountById(client, orgId, tx.bank_account_id, true);
+  let reversalJournalEntryId = null;
+  if (tx.gl_journal_entry_id) {
+    const rev = await accountingService.reverseJournalInTx(
+      client,
+      tenantContext,
+      tx.gl_journal_entry_id,
+      {
+        reversalPostingDate: payload.reversalDate || domain.toDateOnlyString(tx.tx_date),
+        reversalReason: `Reverse ${tx.tx_number}: ${payload.reversalReason}`,
+        sourceModule: 'BANKING',
+        sourceDocumentType: 'BANK_TX_REVERSAL',
+        sourceDocumentId: tx.id
+      },
+      context
+    );
+    reversalJournalEntryId = rev.reversalEntry.id;
+  }
+
+  const nextBookBalance = domain.computeUpdatedAccountBookBalance({
+    currentBookBalance: account.book_balance,
+    direction: tx.direction,
+    amount: tx.amount,
+    reverse: true
+  });
+  await repo.updateBankAccountBalances(client, orgId, account.id, {
+    bookBalance: nextBookBalance,
+    actorUserId: tenantContext.userId
+  });
+
+  const reversed = await repo.markBankTransactionReversed(client, orgId, tx.id, {
+    reversalJournalEntryId,
+    reversalReason: payload.reversalReason,
+    actorUserId: tenantContext.userId
+  });
+
+  await emitBankingAudit(client, tenantContext, {
+    action: 'BANK_TX_REVERSED',
+    entityType: 'bank_transaction',
+    auditEntityType: 'TRANSACTION',
+    entityId: reversed.id,
+    documentNumber: reversed.tx_number,
+    summary: `Reversed ${reversed.tx_number} -> Restored book balance ${nextBookBalance}.`,
+    previousState: tx,
+    newState: reversed,
+    context
+  });
+
+  return { ...reversed, bankBookBalance: nextBookBalance };
+}
+
 async function reverseBankTransaction({
   pool,
   tenantContext,
@@ -316,63 +418,9 @@ async function reverseBankTransaction({
     tenantCache,
     permissionCode: PERMISSIONS.FINANCE_BANKING_REVERSE
   });
-  return withTenantTransaction(pool, tenantContext, async (client) => {
-    const orgId = tenantContext.organizationId;
-    const tx = await repo.findBankTransactionById(client, orgId, txId, true);
-    if (!tx) throw new NotFoundError('Bank transaction was not found.');
-    assertVersion(tx.version, payload.expectedVersion, 'bank transaction');
-    domain.assertTransactionTransitionAllowed(tx, ['POSTED'], 'reverse');
-
-    const account = await repo.findBankAccountById(client, orgId, tx.bank_account_id, true);
-    let reversalJournalEntryId = null;
-    if (tx.gl_journal_entry_id) {
-      const rev = await accountingService.reverseJournalInTx(
-        client,
-        tenantContext,
-        tx.gl_journal_entry_id,
-        {
-          reversalPostingDate: payload.reversalDate || domain.toDateOnlyString(tx.tx_date),
-          reversalReason: `Reverse ${tx.tx_number}: ${payload.reversalReason}`,
-          sourceModule: 'BANKING',
-          sourceDocumentType: 'BANK_TX_REVERSAL',
-          sourceDocumentId: tx.id
-        },
-        context
-      );
-      reversalJournalEntryId = rev.reversalEntry.id;
-    }
-
-    const nextBookBalance = domain.computeUpdatedAccountBookBalance({
-      currentBookBalance: account.book_balance,
-      direction: tx.direction,
-      amount: tx.amount,
-      reverse: true
-    });
-    await repo.updateBankAccountBalances(client, orgId, account.id, {
-      bookBalance: nextBookBalance,
-      actorUserId: tenantContext.userId
-    });
-
-    const reversed = await repo.markBankTransactionReversed(client, orgId, tx.id, {
-      reversalJournalEntryId,
-      reversalReason: payload.reversalReason,
-      actorUserId: tenantContext.userId
-    });
-
-    await emitBankingAudit(client, tenantContext, {
-      action: 'BANK_TX_REVERSED',
-      entityType: 'bank_transaction',
-      auditEntityType: 'TRANSACTION',
-      entityId: reversed.id,
-      documentNumber: reversed.tx_number,
-      summary: `Reversed ${reversed.tx_number} -> Restored book balance ${nextBookBalance}.`,
-      previousState: tx,
-      newState: reversed,
-      context
-    });
-
-    return { ...reversed, bankBookBalance: nextBookBalance };
-  });
+  return withTenantTransaction(pool, tenantContext, (client) =>
+    reverseBankTransactionInTx(client, tenantContext, txId, payload, context)
+  );
 }
 
 async function listBankTransfers({ pool, tenantContext, tenantCache = null, query = {} }) {
@@ -1062,6 +1110,8 @@ module.exports = {
   createBankTransaction,
   approveAndPostBankTransaction,
   reverseBankTransaction,
+  reverseBankTransactionInTx,
+  createAndPostLinkedBankMovementInTx,
   postBankTransactionInTx,
   listBankTransfers,
   createBankTransfer,
