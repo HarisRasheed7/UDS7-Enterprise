@@ -3,8 +3,8 @@
 const { PERMISSIONS, formatMoney, toDecimal } = require('@platform/shared');
 const { withTenantTransaction } = require('../../../database');
 const { BusinessRuleError, NotFoundError } = require('../../../utils/errors');
-const accountingService = require('../../accounting/application/accounting.service');
-const bankingService = require('../../banking/application/banking.service');
+const { accountingService } = require('../../accounting');
+const { bankingService } = require('../../banking');
 const domain = require('../domain');
 const repo = require('../infrastructure/repositories');
 const {

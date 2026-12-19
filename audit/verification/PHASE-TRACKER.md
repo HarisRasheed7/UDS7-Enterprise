@@ -337,10 +337,11 @@
 | Phase 30 — Accounts Receivable & Customer Collections (`0024`) | Verified | `ADR-028`, `server/src/modules/ar/`, `client/src/app/receivables/`, `test_phase_30.js` (`33/33`), `accountsReceivableCollections.test.js` (`1/1`), `PHASE-30-VERIFICATION-REPORT.md` |
 | Phase 31 — Accounts Payable & Supplier Payments (`0025`) | Verified | `ADR-029`, `server/src/modules/ap/`, `client/src/app/payables/`, `test_phase_31.js` (`36/36`), `apPaymentsEngine.test.js` (`3/3`), `accountsPayablePayments.test.js` (`1/1`), `PHASE-31-VERIFICATION-REPORT.md` |
 | Phase 32 — Cash, Banking & Payment Instruments (`0026`) | Verified | `ADR-030`, `server/src/modules/banking/`, `client/src/app/banking/`, `test_phase_32.js` (`36/36`), `bankingTreasuryEngine.test.js` (`3/3`), `cashAndBanking.test.js` (`1/1`), `PHASE-32-VERIFICATION-REPORT.md` |
+| Phase 33 — Expense Management & Reimbursements (`0028`) | Verified | `ADR-031`, `server/src/modules/expenses/`, `client/src/app/expenses/`, `test_phase_33.js` (`38/38`), `expensePolicyEngine.test.js` (`3/3`), `expenseManagement.test.js` (`1/1`), `PHASE-33-VERIFICATION-REPORT.md` |
 
 ---
 
-## 24. What Needs to Be Done Next (Phase 33: Expense Management)
+## 25. What Needs to Be Done Next (Phase 34: Budgeting & Cost Controls)
 
-1. Proceed directly on `main` to **Phase 33 — Expense Management** (`docs/PHASES.md` Phase 33).
-2. Implement expense categories, claims/submissions, receipt attachments, SoD submission/approval/reimbursement separation, cost center/budget/tax rules, controlled resubmission/reversal, and financial posting to GL and Banking.
+1. Proceed directly on `main` to **Phase 34 — Budgeting and Cost Controls** (`docs/PHASES.md` Phase 34).
+2. Implement organization/department/account/project budgets, revisions, approval workflows, actual-vs-budget variance tracking using posted GL & Expense data, and configurable warn/block threshold enforcement.
