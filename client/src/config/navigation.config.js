@@ -224,6 +224,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-budgeting',
+        label: 'Budgeting & Controls',
+        href: '/budgeting',
+        shortCode: 'BG',
+        description:
+          'Annual/departmental/project budgets, versions, WARN/BLOCK policies, variance analysis, and forecast scenarios',
+        anyPermissions: [
+          PERMISSIONS.FINANCE_BUDGETING_VIEW,
+          PERMISSIONS.FINANCE_BUDGETING_MANAGE,
+          PERMISSIONS.FINANCE_BUDGETING_POLICY_MANAGE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
