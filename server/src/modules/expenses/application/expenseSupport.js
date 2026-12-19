@@ -10,7 +10,12 @@ const repo = require('../infrastructure/repositories');
 
 function toDateOnlyString(val) {
   if (!val) return new Date().toISOString().slice(0, 10);
-  if (val instanceof Date) return val.toISOString().slice(0, 10);
+  if (val instanceof Date) {
+    const y = val.getFullYear();
+    const m = String(val.getMonth() + 1).padStart(2, '0');
+    const d = String(val.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
   return String(val).slice(0, 10);
 }
 
