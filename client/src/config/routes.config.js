@@ -240,6 +240,20 @@ export const ROUTE_CATALOG = Object.freeze([
     ]
   },
   {
+    path: '/budgeting',
+    title: 'Budgeting & Cost Controls',
+    section: 'Operations',
+    description:
+      'Multi-dimensional budgets, governed version approvals, controlled revisions, explicit WARN/BLOCK policies, Actual-vs-Budget variance, and forecasts.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: [
+      'finance.budgeting.view',
+      'finance.budgeting.manage',
+      'finance.budgeting.policy_manage'
+    ]
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
