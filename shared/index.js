@@ -49,6 +49,8 @@ const expenseClaimSchemas = require('./contracts/expenseClaimSchemas');
 const expenseReimbursementSchemas = require('./contracts/expenseReimbursementSchemas');
 const budgetingSetupSchemas = require('./contracts/budgetingSetupSchemas');
 const budgetingExecutionSchemas = require('./contracts/budgetingExecutionSchemas');
+const taxConfigSchemas = require('./contracts/taxConfigSchemas');
+const taxProcessingSchemas = require('./contracts/taxProcessingSchemas');
 
 module.exports = {
   HTTP_STATUS,
@@ -97,5 +99,7 @@ module.exports = {
   ...expenseClaimSchemas,
   ...expenseReimbursementSchemas,
   ...budgetingSetupSchemas,
-  ...budgetingExecutionSchemas
+  ...budgetingExecutionSchemas,
+  ...taxConfigSchemas,
+  ...taxProcessingSchemas
 };
