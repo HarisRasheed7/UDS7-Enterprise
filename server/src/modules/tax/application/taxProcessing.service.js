@@ -2,7 +2,7 @@
 
 const { PERMISSIONS, ERROR_CODES } = require('@platform/shared');
 const { withTenantTransaction } = require('../../../database');
-const { accountingService } = require('../../../accounting');
+const { accountingService } = require('../../accounting');
 const { ConflictError, NotFoundError, ValidationError } = require('../../../utils/errors');
 const domain = require('../domain');
 const repo = require('../infrastructure/repositories');
