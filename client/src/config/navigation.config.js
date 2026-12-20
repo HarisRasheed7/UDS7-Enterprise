@@ -238,6 +238,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-tax',
+        label: 'Tax & Compliance',
+        href: '/tax',
+        shortCode: 'TX',
+        description:
+          'Jurisdictions, tax codes, effective-dated rate versions, compound tax groups, exemptions, and statutory liability reports',
+        anyPermissions: [
+          PERMISSIONS.FINANCE_TAX_VIEW,
+          PERMISSIONS.FINANCE_TAX_CONFIG_MANAGE,
+          PERMISSIONS.FINANCE_TAX_CALCULATE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
