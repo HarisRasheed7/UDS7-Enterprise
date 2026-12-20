@@ -254,6 +254,16 @@ export const ROUTE_CATALOG = Object.freeze([
     ]
   },
   {
+    path: '/tax',
+    title: 'Tax Configuration & Tax Processing',
+    section: 'Operations',
+    description:
+      'Tax jurisdictions, configurable tax codes, effective-dated rate versions, compound tax groups, maker-checker exemptions, immutable GL postings, and liability reports.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: ['finance.tax.view', 'finance.tax.config_manage', 'finance.tax.calculate']
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
