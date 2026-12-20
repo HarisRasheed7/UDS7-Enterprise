@@ -339,10 +339,11 @@
 | Phase 32 — Cash, Banking & Payment Instruments (`0026`) | Verified | `ADR-030`, `server/src/modules/banking/`, `client/src/app/banking/`, `test_phase_32.js` (`36/36`), `bankingTreasuryEngine.test.js` (`3/3`), `cashAndBanking.test.js` (`1/1`), `PHASE-32-VERIFICATION-REPORT.md` |
 | Phase 33 — Expense Management & Reimbursements (`0028`) | Verified | `ADR-031`, `server/src/modules/expenses/`, `client/src/app/expenses/`, `test_phase_33.js` (`38/38`), `expensePolicyEngine.test.js` (`3/3`), `expenseManagement.test.js` (`1/1`), `PHASE-33-VERIFICATION-REPORT.md` |
 | Phase 34 — Budgeting & Cost Controls (`0029`) | Verified | `ADR-032`, `server/src/modules/budgeting/`, `client/src/app/budgeting/`, `test_phase_34.js` (`36/36`), `budgetingControlEngine.test.js` (`3/3`), `budgetingControls.test.js` (`1/1`), `PHASE-34-VERIFICATION-REPORT.md` |
+| Phase 35 — Tax Configuration & Tax Processing (`0030`) | Verified | `ADR-033`, `server/src/modules/tax/`, `client/src/app/tax/`, `test_phase_35.js` (`35/35`), `taxCalculationEngine.test.js` (`3/3`), `taxManagement.test.js` (`1/1`), `PHASE-35-VERIFICATION-REPORT.md` |
 
 ---
 
-## 26. What Needs to Be Done Next (Phase 35: Tax Configuration & Tax Processing)
+## 27. What Needs to Be Done Next (Phase 36: HR & Employee Records)
 
-1. Proceed directly on `main` to **Phase 35 — Tax Configuration and Tax Processing** (`docs/PHASES.md` Phase 35, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 18, `docs/features/25-FEATURE-SPECIFICATION.md` Sec 35).
-2. Implement configurable tax codes/rates, effective dates, tax groups, inclusive/exclusive pricing, exemptions, deterministic rounding, withholding/tax mapping, and versioned tax snapshots on posted transactions.
+1. Proceed directly on `main` to **Phase 36 — HR & Employee Records** (`docs/PHASES.md` Phase 36, `docs/modules/23-MODULES-SPECIFICATION.md`, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md`).
+2. Implement employee profiles, employment history, organizational placement, sensitive record privacy controls, document attachments, and HR compliance governance.
