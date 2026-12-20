@@ -117,7 +117,7 @@ async function listTaxAuditEvents(
 async function findGlAccountById(client, organizationId, accountId) {
   if (!accountId) return null;
   const { rows } = await client.query(
-    `SELECT id, code, name, account_type, is_postable, is_active
+    `SELECT id, account_code, name, account_type, normal_balance, currency_code, status
      FROM gl_accounts
      WHERE organization_id = $1 AND id = $2`,
     [organizationId, accountId]
@@ -128,7 +128,7 @@ async function findGlAccountById(client, organizationId, accountId) {
 async function findTaxProfileById(client, organizationId, profileId) {
   if (!profileId) return null;
   const { rows } = await client.query(
-    `SELECT id, code, name, rate_percent
+    `SELECT id, code, name, rate_percent, status
      FROM tax_profiles
      WHERE organization_id = $1 AND id = $2`,
     [organizationId, profileId]
@@ -148,7 +148,7 @@ async function findDocumentById(client, organizationId, documentId) {
 async function findCustomerById(client, organizationId, customerId) {
   if (!customerId) return null;
   const { rows } = await client.query(
-    `SELECT id, code, name FROM customers WHERE organization_id = $1 AND id = $2`,
+    `SELECT id, customer_code, name FROM customers WHERE organization_id = $1 AND id = $2`,
     [organizationId, customerId]
   );
   return rows[0] || null;
@@ -157,7 +157,7 @@ async function findCustomerById(client, organizationId, customerId) {
 async function findSupplierById(client, organizationId, supplierId) {
   if (!supplierId) return null;
   const { rows } = await client.query(
-    `SELECT id, code, name FROM suppliers WHERE organization_id = $1 AND id = $2`,
+    `SELECT id, supplier_code, name FROM suppliers WHERE organization_id = $1 AND id = $2`,
     [organizationId, supplierId]
   );
   return rows[0] || null;
