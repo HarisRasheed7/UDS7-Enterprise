@@ -3415,6 +3415,125 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 201: { description: 'Forecast scenario created' } }
         }
+      },
+      '/tax/jurisdictions': {
+        get: {
+          summary: 'List configured tax jurisdictions',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Tax jurisdictions returned' } }
+        },
+        post: {
+          summary: 'Create a configurable tax jurisdiction',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Tax jurisdiction created' } }
+        }
+      },
+      '/tax/codes': {
+        get: {
+          summary: 'List tax codes with effective-dated rate versions',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Tax codes returned' } }
+        },
+        post: {
+          summary: 'Create a tax code with optional initial effective-dated rate version',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Tax code created' } }
+        }
+      },
+      '/tax/codes/{id}/rates': {
+        post: {
+          summary: 'Append an immutable effective-dated tax rate version (preserving history)',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Rate version created' } }
+        }
+      },
+      '/tax/groups': {
+        get: {
+          summary: 'List multi-component and compound tax groups',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Tax groups returned' } }
+        },
+        post: {
+          summary: 'Create a compound or flat multi-component tax group',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Tax group created' } }
+        }
+      },
+      '/tax/exemptions': {
+        get: {
+          summary: 'List tax exemption certificates',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Tax exemptions returned' } }
+        },
+        post: {
+          summary:
+            'Create a tax exemption certificate linked to customer, supplier, product, or document',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Tax exemption created' } }
+        }
+      },
+      '/tax/exemptions/{id}/decide': {
+        post: {
+          summary: 'Approve or revoke a tax exemption certificate (enforces SoD maker-checker)',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Exemption updated' } }
+        }
+      },
+      '/tax/calculate': {
+        post: {
+          summary:
+            'Run deterministic inclusive/exclusive/compound/exempt tax calculation and optionally persist immutable breakdown',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: {
+            200: { description: 'Tax breakdown computed' },
+            201: { description: 'Tax transaction persisted' }
+          }
+        }
+      },
+      '/tax/transactions/{id}/post': {
+        post: {
+          summary:
+            'Post calculated tax transaction to GL (maker-checker SoD and snapshot immutability)',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Tax transaction posted to GL' } }
+        }
+      },
+      '/tax/transactions/{id}/reverse': {
+        post: {
+          summary: 'Formally reverse a posted tax transaction and its GL journal entry',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Tax transaction reversed' } }
+        }
+      },
+      '/tax/reports/summary': {
+        get: {
+          summary:
+            'Compute Output, Recoverable Input, Withholding, and Net Payable tax summary by tax code',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Tax liability summary returned' } }
+        }
+      },
+      '/tax/reports/export': {
+        get: {
+          summary: 'Export statutory tax liability breakdown to CSV (audited)',
+          tags: ['Tax Configuration & Processing'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV export downloaded' } }
+        }
       }
     }
   };
