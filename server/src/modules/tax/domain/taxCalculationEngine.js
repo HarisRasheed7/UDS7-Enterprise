@@ -150,7 +150,6 @@ function calculateTaxComponent({
     ? new Decimal(validExemption.exemptionRatePct ?? 100)
     : new Decimal(0);
   const exemptFactor = exemptPct.div(100);
-  const taxableFactor = new Decimal(1).sub(exemptFactor);
 
   const rawInputBase = new Decimal(baseAmount).plus(new Decimal(compoundTaxAddition || 0));
   if (rawInputBase.lte(0)) {
