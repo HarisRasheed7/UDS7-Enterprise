@@ -595,6 +595,26 @@ function buildCommandCenterCatalog() {
       href: '/budgeting',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.FINANCE_BUDGETING_MANAGE
+    },
+    {
+      id: 'action-open-tax',
+      kind: 'NAVIGATION',
+      label: 'Open Tax Configuration & Processing',
+      description:
+        'Configure jurisdictions, tax codes, effective-dated rates, compound groups, exemptions, and statutory tax reports',
+      href: '/tax',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.FINANCE_TAX_VIEW
+    },
+    {
+      id: 'action-calculate-tax',
+      kind: 'QUICK_CREATE',
+      label: 'Calculate & Post Tax Transaction',
+      description:
+        'Evaluate inclusive, exclusive, compound, or exempt tax breakdowns and post to GL',
+      href: '/tax',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.FINANCE_TAX_CALCULATE
     }
   ];
 }
