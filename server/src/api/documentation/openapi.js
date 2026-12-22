@@ -3534,6 +3534,105 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'CSV export downloaded' } }
         }
+      },
+      '/hr/positions': {
+        get: {
+          summary: 'List HR designations and position headcount limits',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'HR positions returned' } }
+        },
+        post: {
+          summary: 'Create an HR position / designation linked optionally to a department',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'HR position created' } }
+        }
+      },
+      '/hr/skills': {
+        get: {
+          summary: 'List organization HR skills catalog',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'HR skills returned' } }
+        },
+        post: {
+          summary: 'Create an HR skill definition',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'HR skill created' } }
+        }
+      },
+      '/hr/employees': {
+        get: {
+          summary: 'List employees with strict RBAC field-level privacy masking',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: {
+            200: { description: 'Employees returned (sensitive fields masked by permission)' }
+          }
+        },
+        post: {
+          summary: 'Create an employee record (separated from auth identity)',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Employee created' } }
+        }
+      },
+      '/hr/employees/{id}': {
+        get: {
+          summary: 'Get employee profile including permitted PII, bank, documents, and contracts',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Employee record returned' } }
+        },
+        patch: {
+          summary: 'Update employee placement, reporting manager, PII, or bank details',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Employee updated' } }
+        }
+      },
+      '/hr/employees/{id}/contracts': {
+        post: {
+          summary: 'Issue an effective-dated compensation contract (PKR)',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Contract created' } }
+        }
+      },
+      '/hr/employees/{id}/lifecycle-events': {
+        post: {
+          summary:
+            'Submit an employment lifecycle event (hire, confirmation, transfer, promotion, termination)',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Lifecycle event submitted' } }
+        }
+      },
+      '/hr/lifecycle-events/{id}/decide': {
+        post: {
+          summary: 'Approve & apply or reject a submitted HR lifecycle event (SoD maker-checker)',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Lifecycle decision applied' } }
+        }
+      },
+      '/hr/reports/summary': {
+        get: {
+          summary: 'Compute headcount breakdown and permission-gated PKR compensation commitments',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'HR headcount report returned' } }
+        }
+      },
+      '/hr/reports/export': {
+        get: {
+          summary: 'Export permission-filtered HR employee directory CSV (audited)',
+          tags: ['HR & Employee Records'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV export downloaded' } }
+        }
       }
     }
   };
