@@ -615,6 +615,26 @@ function buildCommandCenterCatalog() {
       href: '/tax',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.FINANCE_TAX_CALCULATE
+    },
+    {
+      id: 'action-open-hr',
+      kind: 'NAVIGATION',
+      label: 'Open HR & Employee Records',
+      description:
+        'Manage employee profiles, positions, skills, sensitive privacy controls, compensation contracts, and lifecycle approvals',
+      href: '/hr',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.HR_EMPLOYEES_BASIC_VIEW
+    },
+    {
+      id: 'action-create-employee',
+      kind: 'QUICK_CREATE',
+      label: 'Onboard New Employee',
+      description:
+        'Create an employee record linked to department, designation, and manager hierarchy',
+      href: '/hr',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.HR_EMPLOYEES_MANAGE
     }
   ];
 }
