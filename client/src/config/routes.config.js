@@ -264,6 +264,20 @@ export const ROUTE_CATALOG = Object.freeze([
     anyPermissions: ['finance.tax.view', 'finance.tax.config_manage', 'finance.tax.calculate']
   },
   {
+    path: '/hr',
+    title: 'HR & Employee Records',
+    section: 'Operations',
+    description:
+      'Employee master directory, positions, skills, field-level privacy controls, PKR compensation contracts, and SoD lifecycle workflows.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: [
+      'hr.employees.basic_view',
+      'hr.employees.manage',
+      'hr.employees.lifecycle_manage'
+    ]
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
