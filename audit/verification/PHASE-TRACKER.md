@@ -340,10 +340,11 @@
 | Phase 33 — Expense Management & Reimbursements (`0028`) | Verified | `ADR-031`, `server/src/modules/expenses/`, `client/src/app/expenses/`, `test_phase_33.js` (`38/38`), `expensePolicyEngine.test.js` (`3/3`), `expenseManagement.test.js` (`1/1`), `PHASE-33-VERIFICATION-REPORT.md` |
 | Phase 34 — Budgeting & Cost Controls (`0029`) | Verified | `ADR-032`, `server/src/modules/budgeting/`, `client/src/app/budgeting/`, `test_phase_34.js` (`36/36`), `budgetingControlEngine.test.js` (`3/3`), `budgetingControls.test.js` (`1/1`), `PHASE-34-VERIFICATION-REPORT.md` |
 | Phase 35 — Tax Configuration & Tax Processing (`0030`) | Verified | `ADR-033`, `server/src/modules/tax/`, `client/src/app/tax/`, `test_phase_35.js` (`35/35`), `taxCalculationEngine.test.js` (`3/3`), `taxManagement.test.js` (`1/1`), `PHASE-35-VERIFICATION-REPORT.md` |
+| Phase 36 — HR & Employee Records (`0031`) | Verified | `ADR-034`, `server/src/modules/hr/`, `client/src/app/hr/`, `test_phase_36.js` (`35/35`), `hrEmployeeRecordsEngine.test.js` (`3/3`), `hrEmployeeRecords.test.js` (`1/1`), `PHASE-36-VERIFICATION-REPORT.md` |
 
 ---
 
-## 27. What Needs to Be Done Next (Phase 36: HR & Employee Records)
+## 28. What Needs to Be Done Next (Phase 37: Attendance, Leave & Scheduling)
 
-1. Proceed directly on `main` to **Phase 36 — HR & Employee Records** (`docs/PHASES.md` Phase 36, `docs/modules/23-MODULES-SPECIFICATION.md`, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md`).
-2. Implement employee profiles, employment history, organizational placement, sensitive record privacy controls, document attachments, and HR compliance governance.
+1. Proceed directly on `main` to **Phase 37 — Attendance, Leave, and Scheduling** (`docs/PHASES.md` Phase 37, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 20, `docs/modules/23-MODULES-SPECIFICATION.md` Module 20).
+2. Implement shift rules, time capture/timesheets, leave balances/requests/approvals, holidays, overnight/rounding rules, and validated payroll consumption snapshots.
