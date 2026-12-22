@@ -51,6 +51,8 @@ const budgetingSetupSchemas = require('./contracts/budgetingSetupSchemas');
 const budgetingExecutionSchemas = require('./contracts/budgetingExecutionSchemas');
 const taxConfigSchemas = require('./contracts/taxConfigSchemas');
 const taxProcessingSchemas = require('./contracts/taxProcessingSchemas');
+const hrDirectorySchemas = require('./contracts/hrDirectorySchemas');
+const hrLifecycleSchemas = require('./contracts/hrLifecycleSchemas');
 
 module.exports = {
   HTTP_STATUS,
@@ -101,5 +103,7 @@ module.exports = {
   ...budgetingSetupSchemas,
   ...budgetingExecutionSchemas,
   ...taxConfigSchemas,
-  ...taxProcessingSchemas
+  ...taxProcessingSchemas,
+  ...hrDirectorySchemas,
+  ...hrLifecycleSchemas
 };
