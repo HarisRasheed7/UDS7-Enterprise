@@ -252,6 +252,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-hr',
+        label: 'HR & Employees',
+        href: '/hr',
+        shortCode: 'HR',
+        description:
+          'Employee profiles, positions, skills, field-level privacy controls, compensation contracts, and lifecycle approvals',
+        anyPermissions: [
+          PERMISSIONS.HR_EMPLOYEES_BASIC_VIEW,
+          PERMISSIONS.HR_EMPLOYEES_MANAGE,
+          PERMISSIONS.HR_EMPLOYEES_LIFECYCLE_MANAGE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
