@@ -332,10 +332,10 @@ async function updateLeaveRequestStatus(
 ) {
   await client.query(
     `UPDATE hr_leave_requests
-     SET status = $3,
-         approved_by = CASE WHEN $3 IN ('APPROVED', 'REJECTED') THEN $4 ELSE approved_by END,
-         approved_at = CASE WHEN $3 IN ('APPROVED', 'REJECTED') THEN NOW() ELSE approved_at END,
-         rejection_reason = CASE WHEN $3 = 'REJECTED' THEN $5 ELSE rejection_reason END,
+     SET status = $3::varchar,
+         approved_by = CASE WHEN $3::varchar IN ('APPROVED', 'REJECTED') THEN $4::uuid ELSE approved_by END,
+         approved_at = CASE WHEN $3::varchar IN ('APPROVED', 'REJECTED') THEN NOW() ELSE approved_at END,
+         rejection_reason = CASE WHEN $3::varchar = 'REJECTED' THEN $5::text ELSE rejection_reason END,
          version = version + 1
      WHERE organization_id = $1 AND id = $2`,
     [organizationId, id, status, actorUserId || null, reason]
