@@ -266,6 +266,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-attendance',
+        label: 'Attendance & Leave',
+        href: '/attendance',
+        shortCode: 'AT',
+        description:
+          'Shifts, schedules, holiday calendars, attendance capture, leave requests, and payroll snapshots',
+        anyPermissions: [
+          PERMISSIONS.HR_ATTENDANCE_VIEW,
+          PERMISSIONS.HR_ATTENDANCE_MANAGE,
+          PERMISSIONS.HR_LEAVE_MANAGE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
