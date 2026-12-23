@@ -14,9 +14,17 @@
     "@fastify/rate-limit": "^11.3.0",
     "@platform/shared": "*",
     "argon2": "^0.45.2",
+    "csv-parse": "^7.0.3",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.2",
+    "@fastify/multipart": "^10.1.10",
     "jsonwebtoken": "^9.0.3",
-    "pg": "^8.14.1"
+    "nodemailer": "^11.1.0",
+    "otplib": "^13.6.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.14.1",
+    "qrcode": "^1.5.4",
+    "read-excel-file": "^9.3.32",
+    "write-excel-file": "^4.1.23"
   }
 }
