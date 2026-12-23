@@ -635,6 +635,25 @@ function buildCommandCenterCatalog() {
       href: '/hr',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.HR_EMPLOYEES_MANAGE
+    },
+    {
+      id: 'action-open-attendance',
+      kind: 'NAVIGATION',
+      label: 'Open Attendance, Leave & Scheduling',
+      description:
+        'Manage shifts, holiday calendars, attendance logs, leave requests, and payroll snapshots',
+      href: '/attendance',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.HR_ATTENDANCE_VIEW
+    },
+    {
+      id: 'action-request-leave',
+      kind: 'QUICK_CREATE',
+      label: 'Submit Employee Leave Request',
+      description: 'Submit an overlap-checked leave request against allocated balances',
+      href: '/attendance',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.HR_LEAVE_MANAGE
     }
   ];
 }
