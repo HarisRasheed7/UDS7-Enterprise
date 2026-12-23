@@ -53,6 +53,8 @@ const taxConfigSchemas = require('./contracts/taxConfigSchemas');
 const taxProcessingSchemas = require('./contracts/taxProcessingSchemas');
 const hrDirectorySchemas = require('./contracts/hrDirectorySchemas');
 const hrLifecycleSchemas = require('./contracts/hrLifecycleSchemas');
+const hrAttendanceSchemas = require('./contracts/hrAttendanceSchemas');
+const hrLeaveSchemas = require('./contracts/hrLeaveSchemas');
 
 module.exports = {
   HTTP_STATUS,
@@ -105,5 +107,7 @@ module.exports = {
   ...taxConfigSchemas,
   ...taxProcessingSchemas,
   ...hrDirectorySchemas,
-  ...hrLifecycleSchemas
+  ...hrLifecycleSchemas,
+  ...hrAttendanceSchemas,
+  ...hrLeaveSchemas
 };
