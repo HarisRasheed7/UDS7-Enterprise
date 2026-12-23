@@ -37,8 +37,12 @@
     "validate": "node scripts/testing/run-validate.js"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.22.0",
+    "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.66.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "eslint": "^9.22.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.4",
