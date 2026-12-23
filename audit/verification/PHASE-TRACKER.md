@@ -341,10 +341,11 @@
 | Phase 34 — Budgeting & Cost Controls (`0029`) | Verified | `ADR-032`, `server/src/modules/budgeting/`, `client/src/app/budgeting/`, `test_phase_34.js` (`36/36`), `budgetingControlEngine.test.js` (`3/3`), `budgetingControls.test.js` (`1/1`), `PHASE-34-VERIFICATION-REPORT.md` |
 | Phase 35 — Tax Configuration & Tax Processing (`0030`) | Verified | `ADR-033`, `server/src/modules/tax/`, `client/src/app/tax/`, `test_phase_35.js` (`35/35`), `taxCalculationEngine.test.js` (`3/3`), `taxManagement.test.js` (`1/1`), `PHASE-35-VERIFICATION-REPORT.md` |
 | Phase 36 — HR & Employee Records (`0031`) | Verified | `ADR-034`, `server/src/modules/hr/`, `client/src/app/hr/`, `test_phase_36.js` (`35/35`), `hrEmployeeRecordsEngine.test.js` (`3/3`), `hrEmployeeRecords.test.js` (`1/1`), `PHASE-36-VERIFICATION-REPORT.md` |
+| Phase 37 — Attendance, Leave & Scheduling (`0032`) | Verified | `ADR-035`, `server/src/modules/hr-time/`, `client/src/app/attendance/`, `test_phase_37.js` (`35/35`), `hrAttendanceLeaveEngine.test.js` (`3/3`), `attendanceLeaveScheduling.test.js` (`1/1`), `PHASE-37-VERIFICATION-REPORT.md` |
 
 ---
 
-## 28. What Needs to Be Done Next (Phase 37: Attendance, Leave & Scheduling)
+## 29. What Needs to Be Done Next (Phase 38: Payroll)
 
-1. Proceed directly on `main` to **Phase 37 — Attendance, Leave, and Scheduling** (`docs/PHASES.md` Phase 37, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 20, `docs/modules/23-MODULES-SPECIFICATION.md` Module 20).
-2. Implement shift rules, time capture/timesheets, leave balances/requests/approvals, holidays, overnight/rounding rules, and validated payroll consumption snapshots.
+1. Proceed directly on `main` to **Phase 38 — Payroll** (`docs/PHASES.md` Phase 38, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 21, `docs/modules/23-MODULES-SPECIFICATION.md` Module 21).
+2. Implement salary structures, pay periods, earnings/deductions/overtime/taxes, payroll calculation runs, review/SoD approval/payment separation, payslips, and financial GL posting/export consuming Phase 37 locked timesheet snapshots.
