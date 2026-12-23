@@ -3633,6 +3633,144 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'CSV export downloaded' } }
         }
+      },
+      '/hr-time/shifts': {
+        get: {
+          summary: 'List configured day and overnight shifts with rounding rules',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Shifts returned' } }
+        },
+        post: {
+          summary: 'Create a day or overnight shift schedule template',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Shift created' } }
+        }
+      },
+      '/hr-time/schedules': {
+        get: {
+          summary: 'List employee shift assignments',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Shift schedules returned' } }
+        },
+        post: {
+          summary: 'Assign a shift schedule to an employee',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Shift schedule created' } }
+        }
+      },
+      '/hr-time/holidays': {
+        get: {
+          summary: 'List organization and branch holidays',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Holidays returned' } }
+        },
+        post: {
+          summary: 'Create a public or company holiday',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Holiday created' } }
+        }
+      },
+      '/hr-time/attendance': {
+        get: {
+          summary: 'List captured employee attendance records',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Attendance logs returned' } }
+        },
+        post: {
+          summary: 'Capture employee check-in/out attendance with overnight & rounding evaluation',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Attendance captured' } }
+        }
+      },
+      '/hr-time/attendance/import': {
+        post: {
+          summary:
+            'Duplicate-safe bulk attendance clock import (idempotent + external_event_id dedup)',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Attendance batch imported' } }
+        }
+      },
+      '/hr-time/leave-types': {
+        get: {
+          summary: 'List configurable leave types and accrual policies',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Leave types returned' } }
+        },
+        post: {
+          summary: 'Create a leave type policy',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Leave type created' } }
+        }
+      },
+      '/hr-time/leave-balances': {
+        get: {
+          summary: 'List employee annual leave balances',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Leave balances returned' } }
+        },
+        post: {
+          summary: 'Allocate or update employee leave balance',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Leave balance saved' } }
+        }
+      },
+      '/hr-time/leave-requests': {
+        get: {
+          summary: 'List employee leave requests',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Leave requests returned' } }
+        },
+        post: {
+          summary: 'Submit an overlap-checked leave request reserving pending balance',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Leave request created' } }
+        }
+      },
+      '/hr-time/leave-requests/{id}/decide': {
+        post: {
+          summary: 'Approve, reject, or cancel a leave request (SoD maker-checker)',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Leave decision applied' } }
+        }
+      },
+      '/hr-time/payroll-snapshots': {
+        get: {
+          summary: 'List validated and locked timesheet snapshots for Payroll',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Payroll snapshots returned' } }
+        },
+        post: {
+          summary:
+            'Aggregate approved attendance and leave into an immutable locked payroll period snapshot',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Payroll snapshot locked' } }
+        }
+      },
+      '/hr-time/reports/export': {
+        get: {
+          summary: 'Export attendance and overtime summary CSV (audited)',
+          tags: ['Attendance, Leave & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV export downloaded' } }
+        }
       }
     }
   };
