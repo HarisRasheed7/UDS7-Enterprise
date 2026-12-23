@@ -278,6 +278,16 @@ export const ROUTE_CATALOG = Object.freeze([
     ]
   },
   {
+    path: '/attendance',
+    title: 'Attendance, Leave & Scheduling',
+    section: 'Operations',
+    description:
+      'Day and overnight shifts, schedules, holiday calendars, attendance capture, overlap-checked leave approvals, and locked payroll snapshots.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: ['hr.attendance.view', 'hr.attendance.manage', 'hr.leave.manage']
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
