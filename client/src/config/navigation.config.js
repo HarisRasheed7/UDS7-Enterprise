@@ -280,6 +280,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-payroll',
+        label: 'Payroll & Payslips',
+        href: '/payroll',
+        shortCode: 'PR',
+        description:
+          'Salary structures, pay periods, loans, payroll runs, SoD approvals, GL accruals, bank disbursements, and PDF payslips',
+        anyPermissions: [
+          PERMISSIONS.HR_PAYROLL_VIEW,
+          PERMISSIONS.HR_PAYROLL_CONFIG_MANAGE,
+          PERMISSIONS.HR_PAYROLL_CALCULATE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
