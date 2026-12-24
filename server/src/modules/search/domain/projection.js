@@ -654,6 +654,26 @@ function buildCommandCenterCatalog() {
       href: '/attendance',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.HR_LEAVE_MANAGE
+    },
+    {
+      id: 'action-open-payroll',
+      kind: 'NAVIGATION',
+      label: 'Open Payroll Management & Payslips',
+      description:
+        'Configure salary structures, pay periods, calculate payroll runs, approve, post to GL, and print PDF payslips',
+      href: '/payroll',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.HR_PAYROLL_VIEW
+    },
+    {
+      id: 'action-run-payroll',
+      kind: 'QUICK_CREATE',
+      label: 'Calculate Payroll Run',
+      description:
+        'Compute employee gross-to-net PKR payslips from contracts and locked timesheets',
+      href: '/payroll',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.HR_PAYROLL_CALCULATE
     }
   ];
 }
