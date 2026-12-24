@@ -3771,6 +3771,124 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'CSV export downloaded' } }
         }
+      },
+      '/hr-payroll/control-settings': {
+        get: {
+          summary: 'Get Payroll GL mapping and rounding settings',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Control settings returned' } }
+        },
+        put: {
+          summary: 'Configure Payroll GL accounts and working-day divisors',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Control settings saved' } }
+        }
+      },
+      '/hr-payroll/components': {
+        get: {
+          summary: 'List configurable salary earnings, overtime, deduction, and tax components',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Components returned' } }
+        },
+        post: {
+          summary: 'Create a configurable pay component',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Component created' } }
+        }
+      },
+      '/hr-payroll/structures': {
+        get: {
+          summary: 'List salary structures and component breakdowns',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Salary structures returned' } }
+        },
+        post: {
+          summary: 'Create a salary structure linking earnings, overtime, and deduction rules',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Salary structure created' } }
+        }
+      },
+      '/hr-payroll/pay-periods': {
+        get: {
+          summary: 'List payroll periods',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Pay periods returned' } }
+        },
+        post: {
+          summary: 'Create a pay period optionally linked to a locked Attendance snapshot',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Pay period created' } }
+        }
+      },
+      '/hr-payroll/runs': {
+        get: {
+          summary: 'List payroll calculation runs',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Payroll runs returned' } }
+        },
+        post: {
+          summary: 'Calculate a regular, off-cycle, or termination payroll run in PKR',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Payroll run calculated' } }
+        }
+      },
+      '/hr-payroll/runs/{id}/decide': {
+        post: {
+          summary: 'Approve or reject a calculated payroll run (SoD maker-checker)',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Payroll run decided' } }
+        }
+      },
+      '/hr-payroll/runs/{id}/post': {
+        post: {
+          summary: 'Post approved payroll accrual journal to GL and apply loan recoveries',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Payroll posted to GL' } }
+        }
+      },
+      '/hr-payroll/runs/{id}/pay': {
+        post: {
+          summary: 'Disburse posted net payroll and settle Bank GL journal',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Payroll paid' } }
+        }
+      },
+      '/hr-payroll/runs/{id}/reverse': {
+        post: {
+          summary: 'Formally reverse a posted payroll run and restore employee loan balances',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Payroll run reversed' } }
+        }
+      },
+      '/hr-payroll/runs/{id}/export': {
+        get: {
+          summary: 'Export payroll bank salary transfer CSV register (audited)',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV register downloaded' } }
+        }
+      },
+      '/hr-payroll/payslips/{id}/pdf': {
+        get: {
+          summary: 'Download official PDF payslip rendered from immutable payslip snapshot',
+          tags: ['Payroll Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'PDF payslip returned' } }
+        }
       }
     }
   };
