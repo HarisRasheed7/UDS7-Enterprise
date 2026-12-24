@@ -120,6 +120,13 @@ const PERMISSIONS = Object.freeze({
   HR_LEAVE_APPROVE: 'hr.leave.approve',
   HR_PAYROLL_SNAPSHOT_LOCK: 'hr.payroll_snapshot.lock',
   HR_ATTENDANCE_EXPORT: 'hr.attendance.export',
+  HR_PAYROLL_VIEW: 'hr.payroll.view',
+  HR_PAYROLL_CONFIG_MANAGE: 'hr.payroll.config_manage',
+  HR_PAYROLL_CALCULATE: 'hr.payroll.calculate',
+  HR_PAYROLL_APPROVE: 'hr.payroll.approve',
+  HR_PAYROLL_POST_PAY: 'hr.payroll.post_pay',
+  HR_PAYROLL_REVERSE: 'hr.payroll.reverse',
+  HR_PAYROLL_EXPORT: 'hr.payroll.export',
   PURCHASE_ORDER_VIEW: 'purchase.order.view',
   PURCHASE_ORDER_CREATE: 'purchase.order.create',
   PURCHASE_ORDER_MANAGE: 'purchase.order.manage',
@@ -539,7 +546,14 @@ const DEFAULT_SYSTEM_ROLES = Object.freeze({
       PERMISSIONS.HR_LEAVE_MANAGE,
       PERMISSIONS.HR_LEAVE_APPROVE,
       PERMISSIONS.HR_PAYROLL_SNAPSHOT_LOCK,
-      PERMISSIONS.HR_ATTENDANCE_EXPORT
+      PERMISSIONS.HR_ATTENDANCE_EXPORT,
+      PERMISSIONS.HR_PAYROLL_VIEW,
+      PERMISSIONS.HR_PAYROLL_CONFIG_MANAGE,
+      PERMISSIONS.HR_PAYROLL_CALCULATE,
+      PERMISSIONS.HR_PAYROLL_APPROVE,
+      PERMISSIONS.HR_PAYROLL_POST_PAY,
+      PERMISSIONS.HR_PAYROLL_REVERSE,
+      PERMISSIONS.HR_PAYROLL_EXPORT
     ])
   }),
   HR_MANAGER: Object.freeze({
@@ -571,7 +585,11 @@ const DEFAULT_SYSTEM_ROLES = Object.freeze({
       PERMISSIONS.HR_LEAVE_MANAGE,
       PERMISSIONS.HR_LEAVE_APPROVE,
       PERMISSIONS.HR_PAYROLL_SNAPSHOT_LOCK,
-      PERMISSIONS.HR_ATTENDANCE_EXPORT
+      PERMISSIONS.HR_ATTENDANCE_EXPORT,
+      PERMISSIONS.HR_PAYROLL_VIEW,
+      PERMISSIONS.HR_PAYROLL_CONFIG_MANAGE,
+      PERMISSIONS.HR_PAYROLL_CALCULATE,
+      PERMISSIONS.HR_PAYROLL_EXPORT
     ])
   }),
   FINANCE_MANAGER: Object.freeze({
@@ -657,6 +675,12 @@ const DEFAULT_SYSTEM_ROLES = Object.freeze({
       PERMISSIONS.HR_LEAVE_MANAGE,
       PERMISSIONS.HR_PAYROLL_SNAPSHOT_LOCK,
       PERMISSIONS.HR_ATTENDANCE_EXPORT,
+      PERMISSIONS.HR_PAYROLL_VIEW,
+      PERMISSIONS.HR_PAYROLL_CONFIG_MANAGE,
+      PERMISSIONS.HR_PAYROLL_APPROVE,
+      PERMISSIONS.HR_PAYROLL_POST_PAY,
+      PERMISSIONS.HR_PAYROLL_REVERSE,
+      PERMISSIONS.HR_PAYROLL_EXPORT,
       PERMISSIONS.AUDIT_LOGS_VIEW,
       PERMISSIONS.MASTER_DATA_REFERENCE_VIEW,
       PERMISSIONS.MASTER_DATA_REFERENCE_MANAGE,
@@ -1082,6 +1106,22 @@ const DEFAULT_SOD_POLICIES = Object.freeze([
     name: 'Leave Request Submitter Cannot Self-Approve Leave',
     permissionA: PERMISSIONS.HR_LEAVE_MANAGE,
     permissionB: PERMISSIONS.HR_LEAVE_APPROVE,
+    enforceMakerChecker: true,
+    enforcementMode: 'BLOCK'
+  }),
+  Object.freeze({
+    code: 'SOD_PAYROLL_CALC_APPROVAL',
+    name: 'Payroll Preparer Cannot Self-Approve Payroll Run',
+    permissionA: PERMISSIONS.HR_PAYROLL_CALCULATE,
+    permissionB: PERMISSIONS.HR_PAYROLL_APPROVE,
+    enforceMakerChecker: true,
+    enforcementMode: 'BLOCK'
+  }),
+  Object.freeze({
+    code: 'SOD_PAYROLL_CALC_POST',
+    name: 'Payroll Preparer Cannot Self-Post or Disburse Payroll',
+    permissionA: PERMISSIONS.HR_PAYROLL_CALCULATE,
+    permissionB: PERMISSIONS.HR_PAYROLL_POST_PAY,
     enforceMakerChecker: true,
     enforcementMode: 'BLOCK'
   })
