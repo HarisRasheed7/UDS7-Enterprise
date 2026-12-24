@@ -288,6 +288,16 @@ export const ROUTE_CATALOG = Object.freeze([
     anyPermissions: ['hr.attendance.view', 'hr.attendance.manage', 'hr.leave.manage']
   },
   {
+    path: '/payroll',
+    title: 'Payroll Management & Payslips',
+    section: 'Operations',
+    description:
+      'Configurable salary structures, loans, pay periods, SoD payroll calculation/approval/posting/payment, and PDF payslips.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: ['hr.payroll.view', 'hr.payroll.config_manage', 'hr.payroll.calculate']
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
