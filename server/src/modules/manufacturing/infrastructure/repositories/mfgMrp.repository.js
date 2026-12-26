@@ -16,6 +16,7 @@ async function collectMrpInputSnapshot(client, organizationId) {
      mo_dem AS (
        SELECT COALESCE(ml.substitution_product_id, ml.component_product_id) AS product_id,
               COALESCE(SUM(GREATEST(0, ml.planned_qty - ml.issued_qty)), 0)::numeric(20, 4) AS demand_qty,
+              COALESCE(SUM(GREATEST(0, ml.reserved_qty - ml.issued_qty)), 0)::numeric(20, 4) AS open_reserved_qty,
               MIN(mo.planned_end_date) AS earliest_date
        FROM mfg_order_material_lines ml
        INNER JOIN mfg_production_orders mo
@@ -27,6 +28,7 @@ async function collectMrpInputSnapshot(client, organizationId) {
      so_dem AS (
        SELECT sol.product_id,
               COALESCE(SUM(GREATEST(0, sol.ordered_qty - sol.delivered_qty - sol.cancelled_qty)), 0)::numeric(20, 4) AS demand_qty,
+              COALESCE(SUM(GREATEST(0, sol.reserved_qty - sol.delivered_qty - sol.cancelled_qty)), 0)::numeric(20, 4) AS open_reserved_qty,
               MIN(so.requested_delivery_date) AS earliest_date
        FROM sales_order_lines sol
        INNER JOIN sales_orders so
@@ -60,7 +62,10 @@ async function collectMrpInputSnapshot(client, organizationId) {
             p.inventory_config,
             bal.primary_location_id AS location_id,
             COALESCE(bal.on_hand_qty, 0)::numeric(20, 4) AS on_hand_qty,
-            COALESCE(bal.reserved_qty, 0)::numeric(20, 4) AS reserved_qty,
+            GREATEST(
+              0,
+              COALESCE(bal.reserved_qty, 0) - COALESCE(mo_dem.open_reserved_qty, 0) - COALESCE(so_dem.open_reserved_qty, 0)
+            )::numeric(20, 4) AS reserved_qty,
             COALESCE(mo_dem.demand_qty, 0)::numeric(20, 4) AS mo_demand_qty,
             COALESCE(so_dem.demand_qty, 0)::numeric(20, 4) AS sales_demand_qty,
             COALESCE(po_sup.incoming_qty, 0)::numeric(20, 4) AS incoming_supply_qty,

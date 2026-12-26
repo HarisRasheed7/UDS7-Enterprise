@@ -250,7 +250,7 @@ async function evaluateAndReserveMaterialsForOrderInTx(
   client,
   tenantContext,
   order,
-  { reserveAvailable = true, context = {} }
+  { reserveAvailable = true, context = {} } = {}
 ) {
   const orgId = tenantContext.organizationId;
   const activeProductIds = order.materials.map(
@@ -486,10 +486,15 @@ async function substituteMaterialLine({
 
       if (order.status === 'RELEASED') {
         const refreshedBeforeReserve = await repo.findProductionOrderById(client, orgId, order.id);
-        await evaluateAndReserveMaterialsForOrderInTx(client, tenantContext, {
-          ...refreshedBeforeReserve,
-          materials: refreshedBeforeReserve.materials.filter((m) => m.id === line.id)
-        });
+        await evaluateAndReserveMaterialsForOrderInTx(
+          client,
+          tenantContext,
+          {
+            ...refreshedBeforeReserve,
+            materials: refreshedBeforeReserve.materials.filter((m) => m.id === line.id)
+          },
+          { reserveAvailable: true, context }
+        );
       }
 
       const updated = await repo.findProductionOrderById(client, orgId, order.id);
