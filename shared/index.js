@@ -57,6 +57,7 @@ const hrAttendanceSchemas = require('./contracts/hrAttendanceSchemas');
 const hrLeaveSchemas = require('./contracts/hrLeaveSchemas');
 const hrPayrollSetupSchemas = require('./contracts/hrPayrollSetupSchemas');
 const hrPayrollRunSchemas = require('./contracts/hrPayrollRunSchemas');
+const manufacturingSchemas = require('./contracts/manufacturingSchemas');
 
 module.exports = {
   HTTP_STATUS,
@@ -113,5 +114,6 @@ module.exports = {
   ...hrAttendanceSchemas,
   ...hrLeaveSchemas,
   ...hrPayrollSetupSchemas,
-  ...hrPayrollRunSchemas
+  ...hrPayrollRunSchemas,
+  ...manufacturingSchemas
 };
