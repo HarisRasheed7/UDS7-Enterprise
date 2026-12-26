@@ -29,3 +29,4 @@ export * as taxService from './taxService';
 export * as hrService from './hrService';
 export * as hrTimeService from './hrTimeService';
 export * as hrPayrollService from './hrPayrollService';
+export * as manufacturingService from './manufacturingService';

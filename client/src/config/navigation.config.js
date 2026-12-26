@@ -294,6 +294,21 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-manufacturing',
+        label: 'Manufacturing & MRP',
+        href: '/manufacturing',
+        shortCode: 'MF',
+        description:
+          'Work centers, routings, production orders, material issues/substitutions, rework, WIP GL accounting, and MRP replenishment',
+        anyPermissions: [
+          PERMISSIONS.MFG_MANUFACTURING_VIEW,
+          PERMISSIONS.MFG_CONFIG_MANAGE,
+          PERMISSIONS.MFG_ORDER_MANAGE,
+          PERMISSIONS.MFG_MRP_RUN
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',

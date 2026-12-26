@@ -298,6 +298,21 @@ export const ROUTE_CATALOG = Object.freeze([
     anyPermissions: ['hr.payroll.view', 'hr.payroll.config_manage', 'hr.payroll.calculate']
   },
   {
+    path: '/manufacturing',
+    title: 'Manufacturing & Material Requirements Planning',
+    section: 'Operations',
+    description:
+      'Work centers, routings, production orders, material reservations & substitutions, rework, finished-goods receipts, WIP GL accounting, and MRP.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: [
+      'mfg.manufacturing.view',
+      'mfg.config.manage',
+      'mfg.order.manage',
+      'mfg.mrp.run'
+    ]
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
