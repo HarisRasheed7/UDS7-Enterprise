@@ -3889,6 +3889,111 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'PDF payslip returned' } }
         }
+      },
+      '/manufacturing/control-settings': {
+        get: {
+          summary: 'Get Manufacturing GL WIP/RM/FG control account settings',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Control settings returned' } }
+        },
+        put: {
+          summary: 'Configure Manufacturing GL control accounts and release policies',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Control settings saved' } }
+        }
+      },
+      '/manufacturing/work-centers': {
+        get: {
+          summary: 'List manufacturing work centers and hourly overhead rates',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Work centers returned' } }
+        },
+        post: {
+          summary: 'Create a manufacturing work center',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Work center created' } }
+        }
+      },
+      '/manufacturing/routings': {
+        get: {
+          summary: 'List product routings and sequenced operations',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Routings returned' } }
+        },
+        post: {
+          summary: 'Create a product routing with ordered work-center operations',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Routing created' } }
+        }
+      },
+      '/manufacturing/orders': {
+        get: {
+          summary: 'List manufacturing production orders',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Production orders returned' } }
+        },
+        post: {
+          summary: 'Create a draft or submitted manufacturing production order',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Production order created' } }
+        }
+      },
+      '/manufacturing/orders/{id}/decide': {
+        post: {
+          summary: 'Approve & release manufacturing order with atomic inventory reservations (SoD)',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Production order decided/released' } }
+        }
+      },
+      '/manufacturing/orders/{id}/issue-materials': {
+        post: {
+          summary: 'Issue raw materials via Inventory Engine and post WIP GL journal',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Materials issued to WIP' } }
+        }
+      },
+      '/manufacturing/orders/{id}/record-output': {
+        post: {
+          summary:
+            'Receive finished goods, by-products, and wastage/scrap via Inventory Engine and post GL completion',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Production output recorded' } }
+        }
+      },
+      '/manufacturing/mrp/runs': {
+        get: {
+          summary: 'List Material Requirements Planning (MRP) runs',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'MRP runs returned' } }
+        },
+        post: {
+          summary:
+            'Execute MRP calculation evaluating MO/Sales demand, stock balances, safety stock, and open PO supply',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'MRP run completed with suggestions' } }
+        }
+      },
+      '/manufacturing/mrp/suggestions/{id}/convert': {
+        post: {
+          summary:
+            'Convert an open MRP suggestion into a Purchase Requisition or Draft Production Order',
+          tags: ['Manufacturing & MRP'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'MRP suggestion converted' } }
+        }
       }
     }
   };

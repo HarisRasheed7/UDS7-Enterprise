@@ -674,6 +674,26 @@ function buildCommandCenterCatalog() {
       href: '/payroll',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.HR_PAYROLL_CALCULATE
+    },
+    {
+      id: 'action-open-manufacturing',
+      kind: 'NAVIGATION',
+      label: 'Open Manufacturing & MRP',
+      description:
+        'Manage work centers, routings, production orders, material issues, rework, finished goods outputs, and MRP planning',
+      href: '/manufacturing',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.MFG_MANUFACTURING_VIEW
+    },
+    {
+      id: 'action-run-mrp',
+      kind: 'QUICK_CREATE',
+      label: 'Run Material Requirements Planning (MRP)',
+      description:
+        'Evaluate production and sales demand against inventory and open POs to generate replenishment suggestions',
+      href: '/manufacturing',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.MFG_MRP_RUN
     }
   ];
 }

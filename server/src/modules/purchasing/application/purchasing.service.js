@@ -233,6 +233,120 @@ async function resolveActiveProductAndUom(client, orgId, lineInput) {
 // 1. Purchase Requisitions
 // ---------------------------------------------------------------------------
 
+async function createRequisitionInTx(client, tenantContext, payload, context = {}) {
+  const orgId = tenantContext.organizationId;
+
+  let resolvedDestLocationId = payload.destinationLocationId || null;
+  if (payload.destinationWarehouseId || payload.destinationLocationId) {
+    const dest = await resolveDestinationWarehouseAndLocation(client, orgId, {
+      destinationWarehouseId: payload.destinationWarehouseId || null,
+      destinationLocationId: payload.destinationLocationId || null
+    });
+    resolvedDestLocationId = dest.location.id;
+  }
+
+  if (payload.preferredSupplierId) {
+    const sup = await repo.findSupplierById(client, orgId, payload.preferredSupplierId);
+    if (!sup) throw new NotFoundError('Preferred supplier was not found.');
+    if (sup.status !== 'ACTIVE') {
+      throw new BusinessRuleError(`Supplier "${sup.supplier_code}" is ${sup.status}.`);
+    }
+  }
+
+  const preparedLines = [];
+  for (let i = 0; i < payload.lines.length; i += 1) {
+    const inputLine = payload.lines[i];
+    const { product, uom } = await resolveActiveProductAndUom(client, orgId, inputLine);
+    const estUnitPrice = formatMoney(inputLine.estimatedUnitPrice || '0');
+    const estLineTotal = formatMoney(
+      toDecimal(inputLine.requestedQty).times(toDecimal(estUnitPrice))
+    );
+    preparedLines.push({
+      lineNumber: i + 1,
+      productId: product.id,
+      variantId: inputLine.variantId || null,
+      uomId: uom.id,
+      requestedQty: formatQuantity(inputLine.requestedQty),
+      estimatedUnitPrice: estUnitPrice,
+      estimatedLineTotal: estLineTotal,
+      notes: inputLine.notes || null
+    });
+  }
+
+  const { estimatedTotal } = domain.computeRequisitionTotals(
+    preparedLines.map((l) => ({
+      requestedQty: l.requestedQty,
+      estimatedUnitPrice: l.estimatedUnitPrice
+    }))
+  );
+
+  const reqNumber = await repo.allocateSequenceNumber(client, orgId, 'REQUISITION', 'PR');
+  const initialStatus = payload.submitImmediately ? 'PENDING_APPROVAL' : 'DRAFT';
+  const nowIso = new Date().toISOString();
+
+  const prRow = await repo.insertRequisition(client, {
+    organizationId: orgId,
+    companyId: payload.companyId || tenantContext.companyId || null,
+    branchId: payload.branchId || tenantContext.branchId || null,
+    departmentId: payload.departmentId || null,
+    destinationWarehouseId: payload.destinationWarehouseId || null,
+    destinationLocationId: resolvedDestLocationId,
+    preferredSupplierId: payload.preferredSupplierId || null,
+    requisitionNumber: reqNumber,
+    title: payload.title,
+    priority: payload.priority || 'NORMAL',
+    neededByDate: payload.neededByDate || null,
+    currencyCode: payload.currencyCode || 'PKR',
+    estimatedTotal,
+    status: initialStatus,
+    justification: payload.justification || null,
+    requestedBy: tenantContext.userId || null,
+    submittedAt: payload.submitImmediately ? nowIso : null,
+    createdBy: tenantContext.userId || null,
+    updatedBy: tenantContext.userId || null
+  });
+
+  for (const pl of preparedLines) {
+    await repo.insertRequisitionLine(client, {
+      organizationId: orgId,
+      requisitionId: prRow.id,
+      ...pl
+    });
+  }
+
+  await repo.insertDocumentEvent(client, {
+    organizationId: orgId,
+    documentType: 'REQUISITION',
+    documentId: prRow.id,
+    documentNumber: prRow.requisition_number,
+    eventType: payload.submitImmediately
+      ? 'REQUISITION_CREATED_AND_SUBMITTED'
+      : 'REQUISITION_CREATED',
+    fromStatus: null,
+    toStatus: initialStatus,
+    actorUserId: tenantContext.userId || null,
+    summary: `Created purchase requisition ${prRow.requisition_number} (${initialStatus}) with ${preparedLines.length} line(s).`,
+    metadata: { estimatedTotal, priority: prRow.priority }
+  });
+
+  const freshPr = await repo.findRequisitionById(client, orgId, prRow.id);
+  const lines = await repo.listRequisitionLines(client, orgId, prRow.id);
+  const body = domain.serializeRequisition(freshPr, lines);
+
+  await emitPurchasingAuditAndOutbox(client, tenantContext, {
+    action: 'PURCHASE_REQUISITION_CREATED',
+    entityType: 'PURCHASE_REQUISITION',
+    entityId: prRow.id,
+    summary: `Created purchase requisition ${prRow.requisition_number}`,
+    newState: { status: initialStatus, estimatedTotal },
+    outboxEventType: payload.submitImmediately ? 'purchasing.requisition.submitted' : null,
+    outboxPayload: { requisitionId: prRow.id, requisitionNumber: prRow.requisition_number },
+    context
+  });
+
+  return body;
+}
+
 async function createRequisition({
   pool,
   tenantContext,
@@ -249,119 +363,9 @@ async function createRequisition({
     branchId: payload.branchId
   });
 
-  return withTenantTransaction(pool, tenantContext, async (client) => {
-    const orgId = tenantContext.organizationId;
-
-    let resolvedDestLocationId = payload.destinationLocationId || null;
-    if (payload.destinationWarehouseId || payload.destinationLocationId) {
-      const dest = await resolveDestinationWarehouseAndLocation(client, orgId, {
-        destinationWarehouseId: payload.destinationWarehouseId || null,
-        destinationLocationId: payload.destinationLocationId || null
-      });
-      resolvedDestLocationId = dest.location.id;
-    }
-
-    if (payload.preferredSupplierId) {
-      const sup = await repo.findSupplierById(client, orgId, payload.preferredSupplierId);
-      if (!sup) throw new NotFoundError('Preferred supplier was not found.');
-      if (sup.status !== 'ACTIVE') {
-        throw new BusinessRuleError(`Supplier "${sup.supplier_code}" is ${sup.status}.`);
-      }
-    }
-
-    const preparedLines = [];
-    for (let i = 0; i < payload.lines.length; i += 1) {
-      const inputLine = payload.lines[i];
-      const { product, uom } = await resolveActiveProductAndUom(client, orgId, inputLine);
-      const estUnitPrice = formatMoney(inputLine.estimatedUnitPrice || '0');
-      const estLineTotal = formatMoney(
-        toDecimal(inputLine.requestedQty).times(toDecimal(estUnitPrice))
-      );
-      preparedLines.push({
-        lineNumber: i + 1,
-        productId: product.id,
-        variantId: inputLine.variantId || null,
-        uomId: uom.id,
-        requestedQty: formatQuantity(inputLine.requestedQty),
-        estimatedUnitPrice: estUnitPrice,
-        estimatedLineTotal: estLineTotal,
-        notes: inputLine.notes || null
-      });
-    }
-
-    const { estimatedTotal } = domain.computeRequisitionTotals(
-      preparedLines.map((l) => ({
-        requestedQty: l.requestedQty,
-        estimatedUnitPrice: l.estimatedUnitPrice
-      }))
-    );
-
-    const reqNumber = await repo.allocateSequenceNumber(client, orgId, 'REQUISITION', 'PR');
-    const initialStatus = payload.submitImmediately ? 'PENDING_APPROVAL' : 'DRAFT';
-    const nowIso = new Date().toISOString();
-
-    const prRow = await repo.insertRequisition(client, {
-      organizationId: orgId,
-      companyId: payload.companyId || tenantContext.companyId || null,
-      branchId: payload.branchId || tenantContext.branchId || null,
-      departmentId: payload.departmentId || null,
-      destinationWarehouseId: payload.destinationWarehouseId || null,
-      destinationLocationId: resolvedDestLocationId,
-      preferredSupplierId: payload.preferredSupplierId || null,
-      requisitionNumber: reqNumber,
-      title: payload.title,
-      priority: payload.priority || 'NORMAL',
-      neededByDate: payload.neededByDate || null,
-      currencyCode: payload.currencyCode || 'PKR',
-      estimatedTotal,
-      status: initialStatus,
-      justification: payload.justification || null,
-      requestedBy: tenantContext.userId || null,
-      submittedAt: payload.submitImmediately ? nowIso : null,
-      createdBy: tenantContext.userId || null,
-      updatedBy: tenantContext.userId || null
-    });
-
-    for (const pl of preparedLines) {
-      await repo.insertRequisitionLine(client, {
-        organizationId: orgId,
-        requisitionId: prRow.id,
-        ...pl
-      });
-    }
-
-    await repo.insertDocumentEvent(client, {
-      organizationId: orgId,
-      documentType: 'REQUISITION',
-      documentId: prRow.id,
-      documentNumber: prRow.requisition_number,
-      eventType: payload.submitImmediately
-        ? 'REQUISITION_CREATED_AND_SUBMITTED'
-        : 'REQUISITION_CREATED',
-      fromStatus: null,
-      toStatus: initialStatus,
-      actorUserId: tenantContext.userId || null,
-      summary: `Created purchase requisition ${prRow.requisition_number} (${initialStatus}) with ${preparedLines.length} line(s).`,
-      metadata: { estimatedTotal, priority: prRow.priority }
-    });
-
-    const freshPr = await repo.findRequisitionById(client, orgId, prRow.id);
-    const lines = await repo.listRequisitionLines(client, orgId, prRow.id);
-    const body = domain.serializeRequisition(freshPr, lines);
-
-    await emitPurchasingAuditAndOutbox(client, tenantContext, {
-      action: 'PURCHASE_REQUISITION_CREATED',
-      entityType: 'PURCHASE_REQUISITION',
-      entityId: prRow.id,
-      summary: `Created purchase requisition ${prRow.requisition_number}`,
-      newState: { status: initialStatus, estimatedTotal },
-      outboxEventType: payload.submitImmediately ? 'purchasing.requisition.submitted' : null,
-      outboxPayload: { requisitionId: prRow.id, requisitionNumber: prRow.requisition_number },
-      context
-    });
-
-    return body;
-  });
+  return withTenantTransaction(pool, tenantContext, (client) =>
+    createRequisitionInTx(client, tenantContext, payload, context)
+  );
 }
 
 async function listRequisitions({ pool, tenantContext, tenantCache = null, query = {} }) {
@@ -2734,6 +2738,7 @@ async function getThreeWayMatchBasisInTx(
 
 module.exports = {
   createRequisition,
+  createRequisitionInTx,
   listRequisitions,
   getRequisitionById,
   submitRequisition,

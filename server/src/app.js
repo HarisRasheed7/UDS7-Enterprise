@@ -37,6 +37,7 @@ const { registerTaxRoutes } = require('./modules/tax');
 const { registerHrRoutes } = require('./modules/hr');
 const { registerHrTimeRoutes } = require('./modules/hr-time');
 const { registerHrPayrollRoutes } = require('./modules/hr-payroll');
+const { registerManufacturingRoutes } = require('./modules/manufacturing');
 const { TenantCache } = require('./tenancy');
 const { OperationalTelemetryTracker, registerResponseTelemetry } = require('./observability');
 const {
@@ -260,6 +261,11 @@ function createServerApp(options = {}) {
         tenantCache
       });
       await registerHrPayrollRoutes(v1, {
+        config,
+        pool: options.dbPool || null,
+        tenantCache
+      });
+      await registerManufacturingRoutes(v1, {
         config,
         pool: options.dbPool || null,
         tenantCache
