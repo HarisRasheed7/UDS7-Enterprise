@@ -176,11 +176,11 @@ async function explodeRevisionInTx(
     targetRevision,
     subBomByProductId
   );
-  const [productMetaById, balancesByProduct, uomConversions] = await Promise.all([
-    repo.findProductsByIds(client, orgId, productIds),
-    repo.findBalancesByProductIds(client, orgId, productIds, { locationId }),
-    repo.listUomConversions(client, orgId)
-  ]);
+  const productMetaById = await repo.findProductsByIds(client, orgId, productIds);
+  const balancesByProduct = await repo.findBalancesByProductIds(client, orgId, productIds, {
+    locationId
+  });
+  const uomConversions = await repo.listUomConversions(client, orgId);
 
   return domain.explodeBomStructure({
     rootHeader: targetHeader,

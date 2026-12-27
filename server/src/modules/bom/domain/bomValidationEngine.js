@@ -178,6 +178,17 @@ function serializeBomLine(row, substitutes = []) {
   };
 }
 
+function formatDateColumn(val) {
+  if (!val) return null;
+  if (val instanceof Date) {
+    const y = val.getFullYear();
+    const m = String(val.getMonth() + 1).padStart(2, '0');
+    const d = String(val.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  return String(val).slice(0, 10);
+}
+
 function serializeBomRevision(row, lines = []) {
   if (!row) return null;
   return {
@@ -186,8 +197,8 @@ function serializeBomRevision(row, lines = []) {
     bomHeaderId: row.bom_header_id,
     revisionCode: row.revision_code,
     revisionNumber: Number(row.revision_number),
-    effectiveFrom: row.effective_from ? String(row.effective_from).slice(0, 10) : null,
-    effectiveTo: row.effective_to ? String(row.effective_to).slice(0, 10) : null,
+    effectiveFrom: formatDateColumn(row.effective_from),
+    effectiveTo: formatDateColumn(row.effective_to),
     status: row.status,
     yieldPct: String(row.yield_pct || '100.0000'),
     estimatedUnitCost: formatMoney(row.estimated_unit_cost || '0'),
