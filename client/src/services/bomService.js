@@ -1,4 +1,4 @@
-import { apiRequest, getApiBaseUrl } from './apiClient';
+import { apiRequest, resolveApiBaseUrl } from './apiClient';
 
 function scopeHeaders(tenantContext) {
   if (!tenantContext) return {};
@@ -77,7 +77,7 @@ export function explodeBomRevision(tenantContext, revisionId, payload = {}, opti
 }
 
 export function getBomExportUrl(revisionId, query = {}) {
-  const base = getApiBaseUrl();
+  const base = resolveApiBaseUrl();
   const qs = new URLSearchParams(query).toString();
   return `${base}/bom/revisions/${revisionId}/export${qs ? `?${qs}` : ''}`;
 }
