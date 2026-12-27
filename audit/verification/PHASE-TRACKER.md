@@ -344,10 +344,11 @@
 | Phase 37 — Attendance, Leave & Scheduling (`0032`) | Verified | `ADR-035`, `server/src/modules/hr-time/`, `client/src/app/attendance/`, `test_phase_37.js` (`35/35`), `hrAttendanceLeaveEngine.test.js` (`3/3`), `attendanceLeaveScheduling.test.js` (`1/1`), `PHASE-37-VERIFICATION-REPORT.md` |
 | Phase 38 — Payroll (`0033`) | Verified | `ADR-036`, `server/src/modules/hr-payroll/`, `client/src/app/payroll/`, `test_phase_38.js` (`36/36`), `hrPayrollEngine.test.js` (`3/3`), `payrollManagement.test.js` (`1/1`), `PHASE-38-VERIFICATION-REPORT.md` |
 | Phase 39 — Manufacturing & MRP (`0034`) | Verified | `ADR-037`, `server/src/modules/manufacturing/`, `client/src/app/manufacturing/`, `test_phase_39.js` (`37/37`), `manufacturingMrpEngine.test.js` (`4/4`), `manufacturingMrp.test.js` (`1/1`), `PHASE-39-VERIFICATION-REPORT.md` |
+| Phase 40 — Bill of Materials & Product Structures (`0035`) | Verified | `ADR-038`, `server/src/modules/bom/`, `client/src/app/bom/`, `test_phase_40.js` (`30/30`), `bomEngine.test.js` (`4/4`), `bomStructures.test.js` (`1/1`), `PHASE-40-VERIFICATION-REPORT.md` |
 
 ---
 
-## 30. What Needs to Be Done Next (Phase 40: Bill of Materials & Product Structures)
+## 30. What Needs to Be Done Next (Phase 41: Production Planning & Scheduling)
 
-1. Proceed directly on `main` to **Phase 40 — Bill of Materials (BOM) and Product Structures** (`docs/PHASES.md` Phase 40, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 22, `docs/modules/23-MODULES-SPECIFICATION.md` Module 23).
-2. Implement versioned BOM headers/lines, effective-dated revisions, alternative components, deterministic BOM explosion & cycle detection, and immutable revision trace links on released production orders.
+1. Proceed directly on `main` to **Phase 41 — Production Planning and Scheduling** (`docs/PHASES.md` Phase 41, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 23, `docs/modules/23-MODULES-SPECIFICATION.md` Module 24).
+2. Implement demand plans, capacity calendars & bottleneck checks, finite/capacity-aware production schedules, rescheduling without mutating released orders, and controlled release into committed Manufacturing Orders.
