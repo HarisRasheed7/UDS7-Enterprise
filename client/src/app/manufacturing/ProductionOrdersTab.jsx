@@ -24,6 +24,7 @@ export function ProductionOrdersTab({
   products = [],
   warehouses = [],
   routings = [],
+  boms = [],
   currencyCode = DEFAULT_CURRENCY_CODE,
   onRefresh
 }) {
@@ -39,6 +40,7 @@ export function ProductionOrdersTab({
   const [moForm, setMoForm] = useState({
     productId: '',
     routingId: '',
+    bomHeaderId: '',
     sourceLocationId: '',
     destinationLocationId: '',
     plannedQty: '10',
@@ -69,22 +71,26 @@ export function ProductionOrdersTab({
     }
     setBusy(true);
     try {
-      const created = await manufacturingService.createProductionOrder(tenantContext, {
+      const payload = {
         productId: fgId,
         routingId: moForm.routingId || null,
+        bomHeaderId: moForm.bomHeaderId || null,
         sourceLocationId: srcLoc,
         destinationLocationId: destLoc,
         plannedQty: moForm.plannedQty,
         priority: moForm.priority,
         currencyCode,
-        submitImmediately: moForm.submitImmediately,
-        materials: [
+        submitImmediately: moForm.submitImmediately
+      };
+      if (!moForm.bomHeaderId) {
+        payload.materials = [
           {
             componentProductId: compId,
             plannedQty: moForm.componentQty
           }
-        ]
-      });
+        ];
+      }
+      const created = await manufacturingService.createProductionOrder(tenantContext, payload);
       notify.success(`Production order "${created.moNumber}" created (${created.status}).`);
       setSelectedOrder(created);
       await onRefresh();
@@ -232,6 +238,21 @@ export function ProductionOrdersTab({
                 options={[
                   { value: '', label: 'Auto-select default routing' },
                   ...routings.map((r) => ({ value: r.id, label: `${r.routingCode} - ${r.name}` }))
+                ]}
+              />
+            </FormField>
+            <FormField label="BOM (Optional)">
+              <SelectInput
+                value={moForm.bomHeaderId}
+                onChange={(e) => setMoForm((p) => ({ ...p, bomHeaderId: e.target.value }))}
+                options={[
+                  { value: '', label: 'Manual Component Entry' },
+                  ...boms
+                    .filter((b) => b.activeRevision)
+                    .map((b) => ({
+                      value: b.id,
+                      label: `${b.bomCode}/${b.activeRevision.revisionCode} - ${b.name}`
+                    }))
                 ]}
               />
             </FormField>

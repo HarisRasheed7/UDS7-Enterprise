@@ -8,6 +8,7 @@ import { useOrganization } from '../../hooks/useOrganization';
 import { ListWorkspaceTemplate } from '../../layouts';
 import {
   accountingService,
+  bomService,
   manufacturingService,
   masterDataService,
   warehouseService
@@ -54,13 +55,14 @@ function ManufacturingWorkspaceBody() {
   const [mrpRuns, setMrpRuns] = useState([]);
   const [products, setProducts] = useState([]);
   const [warehouses, setWarehouses] = useState([]);
+  const [boms, setBoms] = useState([]);
   const [glAccounts, setGlAccounts] = useState([]);
   const [auditEvents, setAuditEvents] = useState([]);
 
   const refreshAll = useCallback(async () => {
     if (!tenantContext) return;
     try {
-      const [ctrlRes, wcRes, rtRes, ordRes, mrpRes, prodRes, whRes, glRes, audRes] =
+      const [ctrlRes, wcRes, rtRes, ordRes, mrpRes, prodRes, whRes, bomRes, glRes, audRes] =
         await Promise.all([
           manufacturingService.getControlSettings(tenantContext).catch(() => null),
           manufacturingService.listWorkCenters(tenantContext).catch(() => []),
@@ -69,6 +71,7 @@ function ManufacturingWorkspaceBody() {
           manufacturingService.listMrpRuns(tenantContext).catch(() => []),
           masterDataService.listProducts(tenantContext).catch(() => []),
           warehouseService.listWarehouses(tenantContext).catch(() => []),
+          bomService.listBomHeaders(tenantContext).catch(() => []),
           accountingService.listAccounts(tenantContext).catch(() => []),
           manufacturingService.listMfgAuditEvents(tenantContext).catch(() => [])
         ]);
@@ -79,6 +82,7 @@ function ManufacturingWorkspaceBody() {
       setMrpRuns(unwrapList(mrpRes));
       setProducts(unwrapList(prodRes, 'products'));
       setWarehouses(unwrapList(whRes, 'warehouses'));
+      setBoms(unwrapList(bomRes));
       setGlAccounts(unwrapList(glRes));
       setAuditEvents(unwrapList(audRes));
     } catch (err) {
@@ -135,6 +139,7 @@ function ManufacturingWorkspaceBody() {
                   products={products}
                   warehouses={warehouses}
                   routings={routings}
+                  boms={boms}
                   currencyCode={currencyCode}
                   onRefresh={refreshAll}
                 />

@@ -309,6 +309,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-bom',
+        label: 'Bill of Materials',
+        href: '/bom',
+        shortCode: 'BM',
+        description:
+          'Versioned BOM headers, effective-dated revisions, scrap factors, rounding rules, substitutes, and multi-level explosions',
+        anyPermissions: [
+          PERMISSIONS.BOM_BOM_VIEW,
+          PERMISSIONS.BOM_BOM_MANAGE,
+          PERMISSIONS.BOM_BOM_EXPLODE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',

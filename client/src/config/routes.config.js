@@ -313,6 +313,16 @@ export const ROUTE_CATALOG = Object.freeze([
     ]
   },
   {
+    path: '/bom',
+    title: 'Bill of Materials & Product Structures',
+    section: 'Operations',
+    description:
+      'Versioned BOM headers, effective-dated revisions, scrap & yield factors, alternative substitutes, cycle protection, and multi-level explosion rollups.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: ['bom.bom.view', 'bom.bom.manage', 'bom.bom.explode']
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
