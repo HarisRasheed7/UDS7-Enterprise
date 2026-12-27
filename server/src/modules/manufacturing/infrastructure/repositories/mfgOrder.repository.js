@@ -112,15 +112,17 @@ async function insertProductionOrder(client, organizationId, data) {
   const { rows } = await client.query(
     `INSERT INTO mfg_production_orders (
        organization_id, company_id, branch_id, mo_number, product_id, routing_id,
+       bom_header_id, bom_revision_id, bom_revision_snapshot,
        source_warehouse_id, source_location_id, destination_warehouse_id, destination_location_id,
        uom_id, planned_qty, priority, planned_start_date, planned_end_date, status,
        currency_code, estimated_material_cost, mrp_suggestion_id, notes, submitted_by, created_by, updated_by
      )
      VALUES (
        $1, $2, $3, $4, $5, $6,
-       $7, $8, $9, $10,
-       $11, $12, $13, $14, $15, $16::varchar,
-       $17, $18, $19, $20, $21::uuid, $22::uuid, $22::uuid
+       $7, $8, $9::jsonb,
+       $10, $11, $12, $13,
+       $14, $15, $16, $17, $18, $19::varchar,
+       $20, $21, $22, $23, $24::uuid, $25::uuid, $25::uuid
      )
      RETURNING id`,
     [
@@ -130,6 +132,9 @@ async function insertProductionOrder(client, organizationId, data) {
       data.moNumber,
       data.productId,
       data.routingId || null,
+      data.bomHeaderId || null,
+      data.bomRevisionId || null,
+      data.bomRevisionSnapshot ? JSON.stringify(data.bomRevisionSnapshot) : null,
       data.sourceWarehouseId || null,
       data.sourceLocationId,
       data.destinationWarehouseId || null,

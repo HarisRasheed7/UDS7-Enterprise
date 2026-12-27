@@ -3994,6 +3994,62 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'MRP suggestion converted' } }
         }
+      },
+      '/bom/headers': {
+        get: {
+          summary: 'List Bill of Materials (BOM) headers and revisions',
+          tags: ['Bill of Materials (BOM)'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'BOM headers returned' } }
+        },
+        post: {
+          summary:
+            'Create a BOM header with initial effective-dated revision, scrap factors, and substitutes',
+          tags: ['Bill of Materials (BOM)'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'BOM created' } }
+        }
+      },
+      '/bom/headers/{id}/revisions': {
+        post: {
+          summary: 'Create a new draft BOM revision under an existing BOM header',
+          tags: ['Bill of Materials (BOM)'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Revision created' } }
+        }
+      },
+      '/bom/revisions/{id}/submit': {
+        post: {
+          summary: 'Submit a draft BOM revision for engineering/finance approval',
+          tags: ['Bill of Materials (BOM)'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Revision submitted' } }
+        }
+      },
+      '/bom/revisions/{id}/decide': {
+        post: {
+          summary: 'Approve & activate, reject, or obsolete a BOM revision (SoD maker-checker)',
+          tags: ['Bill of Materials (BOM)'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Revision decided' } }
+        }
+      },
+      '/bom/revisions/{id}/explode': {
+        post: {
+          summary:
+            'Execute deterministic multi-level BOM explosion, PKR cost rollup, and stock shortage check',
+          tags: ['Bill of Materials (BOM)'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Multi-level explosion returned' } }
+        }
+      },
+      '/bom/revisions/{id}/export': {
+        get: {
+          summary: 'Export costed BOM component explosion structure as CSV (audited)',
+          tags: ['Bill of Materials (BOM)'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV BOM export downloaded' } }
+        }
       }
     }
   };

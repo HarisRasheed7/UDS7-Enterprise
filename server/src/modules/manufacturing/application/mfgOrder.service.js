@@ -3,6 +3,7 @@
 const { PERMISSIONS, formatMoney, formatQuantity, toDecimal } = require('@platform/shared');
 const { executeWithDeadlockRetry, withTenantTransaction } = require('../../../database');
 const { accountingService } = require('../../accounting');
+const { bomService } = require('../../bom');
 const { inventoryService } = require('../../inventory');
 const { BusinessRuleError, NotFoundError } = require('../../../utils/errors');
 const domain = require('../domain');
@@ -47,17 +48,58 @@ async function createProductionOrderInTx(
     routing = prodRoutings.find((r) => r.status === 'ACTIVE' && r.isDefault) || null;
   }
 
+  let bomHeaderId = payload.bomHeaderId || null;
+  let bomRevisionId = payload.bomRevisionId || null;
+  let bomRevisionSnapshot = null;
+  let rawMaterials = Array.isArray(payload.materials) ? payload.materials : [];
+
+  if (bomRevisionId || bomHeaderId) {
+    const explosion = await bomService.explodeRevisionInTx(client, tenantContext, {
+      revisionId: bomRevisionId,
+      bomHeaderId,
+      targetQuantity: payload.plannedQty,
+      effectiveDate: payload.plannedStartDate || new Date().toISOString().slice(0, 10),
+      locationId: srcLoc.id
+    });
+    if (explosion.productId !== product.id) {
+      throw new BusinessRuleError('Selected BOM revision does not belong to target product.');
+    }
+    bomHeaderId = explosion.bomHeaderId;
+    bomRevisionId = explosion.bomRevisionId;
+    bomRevisionSnapshot = {
+      bomCode: explosion.bomCode,
+      revisionCode: explosion.revisionCode,
+      effectiveDate: explosion.effectiveDate,
+      estimatedTotalCost: explosion.estimatedTotalCost,
+      components: explosion.consolidatedComponents
+    };
+    if (rawMaterials.length === 0) {
+      rawMaterials = explosion.consolidatedComponents.map((c) => ({
+        componentProductId: c.componentProductId,
+        uomId: c.uomId,
+        plannedQty: c.requiredQty,
+        notes: `Exploded from BOM ${explosion.bomCode}/${explosion.revisionCode}`
+      }));
+    }
+  }
+
+  if (rawMaterials.length === 0) {
+    throw new BusinessRuleError(
+      'Production order requires at least one material line or a valid BOM revision.'
+    );
+  }
+
   const balances = await repo.findBalancesForProductsInLocation(
     client,
     orgId,
     srcLoc.id,
-    payload.materials.map((m) => m.componentProductId)
+    rawMaterials.map((m) => m.componentProductId)
   );
 
   const preparedLines = [];
   let estMatCostDec = toDecimal('0');
-  for (let i = 0; i < payload.materials.length; i += 1) {
-    const input = payload.materials[i];
+  for (let i = 0; i < rawMaterials.length; i += 1) {
+    const input = rawMaterials[i];
     const comp = await repo.findProductById(client, orgId, input.componentProductId);
     if (!comp || comp.status !== 'ACTIVE') {
       throw new NotFoundError(
@@ -99,6 +141,9 @@ async function createProductionOrderInTx(
     moNumber,
     productId: product.id,
     routingId: routing?.id || null,
+    bomHeaderId,
+    bomRevisionId,
+    bomRevisionSnapshot,
     sourceWarehouseId: payload.sourceWarehouseId || null,
     sourceLocationId: srcLoc.id,
     destinationWarehouseId: payload.destinationWarehouseId || null,

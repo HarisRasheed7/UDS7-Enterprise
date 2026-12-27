@@ -694,6 +694,26 @@ function buildCommandCenterCatalog() {
       href: '/manufacturing',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.MFG_MRP_RUN
+    },
+    {
+      id: 'action-open-bom',
+      kind: 'NAVIGATION',
+      label: 'Open Bill of Materials (BOM)',
+      description:
+        'Manage versioned product structures, effective-dated revisions, substitutes, scrap factors, and multi-level explosions',
+      href: '/bom',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.BOM_BOM_VIEW
+    },
+    {
+      id: 'action-create-bom',
+      kind: 'QUICK_CREATE',
+      label: 'Create New Bill of Materials',
+      description:
+        'Define product components, scrap percentages, rounding rules, and alternative substitutes',
+      href: '/bom',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.BOM_BOM_MANAGE
     }
   ];
 }

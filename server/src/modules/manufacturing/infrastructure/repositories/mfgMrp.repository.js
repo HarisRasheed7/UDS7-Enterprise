@@ -52,6 +52,12 @@ async function collectMrpInputSnapshot(client, organizationId) {
        FROM mfg_routings
        WHERE organization_id = $1 AND status = 'ACTIVE'
        GROUP BY product_id
+     ),
+     bom_act AS (
+       SELECT product_id, TRUE AS has_bom
+       FROM bom_headers
+       WHERE organization_id = $1 AND status = 'ACTIVE' AND active_revision_id IS NOT NULL
+       GROUP BY product_id
      )
      SELECT p.id AS product_id,
             p.sku AS product_sku,
@@ -69,7 +75,7 @@ async function collectMrpInputSnapshot(client, organizationId) {
             COALESCE(mo_dem.demand_qty, 0)::numeric(20, 4) AS mo_demand_qty,
             COALESCE(so_dem.demand_qty, 0)::numeric(20, 4) AS sales_demand_qty,
             COALESCE(po_sup.incoming_qty, 0)::numeric(20, 4) AS incoming_supply_qty,
-            COALESCE(rt.has_routing, FALSE) AS has_active_routing,
+            (COALESCE(rt.has_routing, FALSE) OR COALESCE(bom_act.has_bom, FALSE)) AS has_active_routing,
             LEAST(mo_dem.earliest_date, so_dem.earliest_date) AS earliest_required_date
      FROM products p
      LEFT JOIN bal ON bal.product_id = p.id
@@ -77,6 +83,7 @@ async function collectMrpInputSnapshot(client, organizationId) {
      LEFT JOIN so_dem ON so_dem.product_id = p.id
      LEFT JOIN po_sup ON po_sup.product_id = p.id
      LEFT JOIN rt ON rt.product_id = p.id
+     LEFT JOIN bom_act ON bom_act.product_id = p.id
      WHERE p.organization_id = $1
        AND p.status = 'ACTIVE'
        AND p.product_type NOT IN ('SERVICE', 'DIGITAL')`,
