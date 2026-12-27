@@ -130,26 +130,38 @@ const orderMaterialInputSchema = z.object({
   notes: z.string().trim().max(500).optional().nullable()
 });
 
-const createProductionOrderSchema = z.object({
-  companyId: uuidSchema.optional().nullable(),
-  branchId: uuidSchema.optional().nullable(),
-  productId: uuidSchema,
-  routingId: uuidSchema.optional().nullable(),
-  sourceWarehouseId: uuidSchema.optional().nullable(),
-  sourceLocationId: uuidSchema,
-  destinationWarehouseId: uuidSchema.optional().nullable(),
-  destinationLocationId: uuidSchema,
-  uomId: uuidSchema.optional().nullable(),
-  plannedQty: positiveDecimalField,
-  priority: z.enum(MFG_ORDER_PRIORITIES).default('NORMAL'),
-  plannedStartDate: isoDateSchema.optional().nullable(),
-  plannedEndDate: isoDateSchema.optional().nullable(),
-  currencyCode: currencyCodeSchema.default('PKR'),
-  materials: z.array(orderMaterialInputSchema).min(1).max(100),
-  notes: z.string().trim().max(2000).optional().nullable(),
-  submitImmediately: z.boolean().default(false),
-  idempotencyKey: z.string().trim().min(4).max(128).optional().nullable()
-});
+const createProductionOrderSchema = z
+  .object({
+    companyId: uuidSchema.optional().nullable(),
+    branchId: uuidSchema.optional().nullable(),
+    productId: uuidSchema,
+    routingId: uuidSchema.optional().nullable(),
+    bomHeaderId: uuidSchema.optional().nullable(),
+    bomRevisionId: uuidSchema.optional().nullable(),
+    sourceWarehouseId: uuidSchema.optional().nullable(),
+    sourceLocationId: uuidSchema,
+    destinationWarehouseId: uuidSchema.optional().nullable(),
+    destinationLocationId: uuidSchema,
+    uomId: uuidSchema.optional().nullable(),
+    plannedQty: positiveDecimalField,
+    priority: z.enum(MFG_ORDER_PRIORITIES).default('NORMAL'),
+    plannedStartDate: isoDateSchema.optional().nullable(),
+    plannedEndDate: isoDateSchema.optional().nullable(),
+    currencyCode: currencyCodeSchema.default('PKR'),
+    materials: z.array(orderMaterialInputSchema).min(1).max(100).optional(),
+    notes: z.string().trim().max(2000).optional().nullable(),
+    submitImmediately: z.boolean().default(false),
+    idempotencyKey: z.string().trim().min(4).max(128).optional().nullable()
+  })
+  .refine(
+    (data) =>
+      (Array.isArray(data.materials) && data.materials.length > 0) ||
+      Boolean(data.bomRevisionId) ||
+      Boolean(data.bomHeaderId),
+    {
+      message: 'Either materials list or a BOM header/revision must be provided.'
+    }
+  );
 
 const decideProductionOrderSchema = z.object({
   decision: z.enum(['APPROVE_AND_RELEASE', 'REJECT']),

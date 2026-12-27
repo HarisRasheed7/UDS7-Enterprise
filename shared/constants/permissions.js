@@ -134,6 +134,11 @@ const PERMISSIONS = Object.freeze({
   MFG_EXECUTION_POST: 'mfg.execution.post',
   MFG_MRP_RUN: 'mfg.mrp.run',
   MFG_MRP_CONVERT: 'mfg.mrp.convert',
+  BOM_BOM_VIEW: 'bom.bom.view',
+  BOM_BOM_MANAGE: 'bom.bom.manage',
+  BOM_BOM_APPROVE: 'bom.bom.approve',
+  BOM_BOM_EXPLODE: 'bom.bom.explode',
+  BOM_BOM_EXPORT: 'bom.bom.export',
   PURCHASE_ORDER_VIEW: 'purchase.order.view',
   PURCHASE_ORDER_CREATE: 'purchase.order.create',
   PURCHASE_ORDER_MANAGE: 'purchase.order.manage',
@@ -567,7 +572,12 @@ const DEFAULT_SYSTEM_ROLES = Object.freeze({
       PERMISSIONS.MFG_ORDER_APPROVE,
       PERMISSIONS.MFG_EXECUTION_POST,
       PERMISSIONS.MFG_MRP_RUN,
-      PERMISSIONS.MFG_MRP_CONVERT
+      PERMISSIONS.MFG_MRP_CONVERT,
+      PERMISSIONS.BOM_BOM_VIEW,
+      PERMISSIONS.BOM_BOM_MANAGE,
+      PERMISSIONS.BOM_BOM_APPROVE,
+      PERMISSIONS.BOM_BOM_EXPLODE,
+      PERMISSIONS.BOM_BOM_EXPORT
     ])
   }),
   HR_MANAGER: Object.freeze({
@@ -762,7 +772,11 @@ const DEFAULT_SYSTEM_ROLES = Object.freeze({
       PERMISSIONS.MFG_CONFIG_MANAGE,
       PERMISSIONS.MFG_ORDER_APPROVE,
       PERMISSIONS.MFG_MRP_RUN,
-      PERMISSIONS.MFG_MRP_CONVERT
+      PERMISSIONS.MFG_MRP_CONVERT,
+      PERMISSIONS.BOM_BOM_VIEW,
+      PERMISSIONS.BOM_BOM_APPROVE,
+      PERMISSIONS.BOM_BOM_EXPLODE,
+      PERMISSIONS.BOM_BOM_EXPORT
     ])
   }),
   INVENTORY_OPERATOR: Object.freeze({
@@ -836,7 +850,11 @@ const DEFAULT_SYSTEM_ROLES = Object.freeze({
       PERMISSIONS.MFG_CONFIG_MANAGE,
       PERMISSIONS.MFG_ORDER_MANAGE,
       PERMISSIONS.MFG_EXECUTION_POST,
-      PERMISSIONS.MFG_MRP_RUN
+      PERMISSIONS.MFG_MRP_RUN,
+      PERMISSIONS.BOM_BOM_VIEW,
+      PERMISSIONS.BOM_BOM_MANAGE,
+      PERMISSIONS.BOM_BOM_EXPLODE,
+      PERMISSIONS.BOM_BOM_EXPORT
     ])
   }),
   VIEWER: Object.freeze({
@@ -896,7 +914,8 @@ const DEFAULT_SYSTEM_ROLES = Object.freeze({
       PERMISSIONS.FINANCE_TAX_VIEW,
       PERMISSIONS.HR_EMPLOYEES_BASIC_VIEW,
       PERMISSIONS.HR_ATTENDANCE_VIEW,
-      PERMISSIONS.MFG_MANUFACTURING_VIEW
+      PERMISSIONS.MFG_MANUFACTURING_VIEW,
+      PERMISSIONS.BOM_BOM_VIEW
     ])
   })
 });
@@ -1155,6 +1174,14 @@ const DEFAULT_SOD_POLICIES = Object.freeze([
     name: 'Manufacturing Order Creator Cannot Self-Approve Order Release',
     permissionA: PERMISSIONS.MFG_ORDER_MANAGE,
     permissionB: PERMISSIONS.MFG_ORDER_APPROVE,
+    enforceMakerChecker: true,
+    enforcementMode: 'BLOCK'
+  }),
+  Object.freeze({
+    code: 'SOD_BOM_APPROVAL',
+    name: 'BOM Revision Creator Cannot Self-Approve or Activate Revision',
+    permissionA: PERMISSIONS.BOM_BOM_MANAGE,
+    permissionB: PERMISSIONS.BOM_BOM_APPROVE,
     enforceMakerChecker: true,
     enforcementMode: 'BLOCK'
   })
