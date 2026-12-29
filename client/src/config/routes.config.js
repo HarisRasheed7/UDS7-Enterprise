@@ -323,6 +323,20 @@ export const ROUTE_CATALOG = Object.freeze([
     anyPermissions: ['bom.bom.view', 'bom.bom.manage', 'bom.bom.explode']
   },
   {
+    path: '/planning',
+    title: 'Production Planning & Finite Scheduling',
+    section: 'Operations',
+    description:
+      'Demand forecasts, work-center capacity calendars, finite capacity scheduling, bottlenecks, rescheduling, and controlled MO releases.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: [
+      'planning.schedule.view',
+      'planning.schedule.manage',
+      'planning.schedule.approve'
+    ]
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',

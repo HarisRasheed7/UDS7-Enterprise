@@ -323,6 +323,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-planning',
+        label: 'Production Planning',
+        href: '/planning',
+        shortCode: 'PP',
+        description:
+          'Demand forecasts, finite work-center capacity calendars, scheduling, bottleneck exceptions, and controlled MO releases',
+        anyPermissions: [
+          PERMISSIONS.PLANNING_SCHEDULE_VIEW,
+          PERMISSIONS.PLANNING_SCHEDULE_MANAGE,
+          PERMISSIONS.PLANNING_SCHEDULE_APPROVE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
