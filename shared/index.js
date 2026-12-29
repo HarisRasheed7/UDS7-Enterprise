@@ -60,6 +60,7 @@ const hrPayrollRunSchemas = require('./contracts/hrPayrollRunSchemas');
 const manufacturingSchemas = require('./contracts/manufacturingSchemas');
 const bomSchemas = require('./contracts/bomSchemas');
 const productionPlanningSchemas = require('./contracts/productionPlanningSchemas');
+const qualitySchemas = require('./contracts/qualitySchemas');
 
 module.exports = {
   HTTP_STATUS,
@@ -119,5 +120,6 @@ module.exports = {
   ...hrPayrollRunSchemas,
   ...manufacturingSchemas,
   ...bomSchemas,
-  ...productionPlanningSchemas
+  ...productionPlanningSchemas,
+  ...qualitySchemas
 };
