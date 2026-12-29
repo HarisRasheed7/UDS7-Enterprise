@@ -337,6 +337,16 @@ export const ROUTE_CATALOG = Object.freeze([
     ]
   },
   {
+    path: '/quality',
+    title: 'Quality Management & Inspection Controls',
+    section: 'Operations',
+    description:
+      'Inspection plans, tolerance checkpoints, sampling evaluations, SoD disposition, quality holds, NCRs, CAPAs, and COA traceability.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: ['quality.quality.view', 'quality.plan.manage', 'quality.inspection.execute']
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',

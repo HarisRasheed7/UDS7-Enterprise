@@ -337,6 +337,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-quality',
+        label: 'Quality Management',
+        href: '/quality',
+        shortCode: 'QM',
+        description:
+          'Inspection plans, tolerance checkpoints, sampling inspections, SoD disposition, quality holds, NCR, CAPA, and COAs',
+        anyPermissions: [
+          PERMISSIONS.QUALITY_QUALITY_VIEW,
+          PERMISSIONS.QUALITY_PLAN_MANAGE,
+          PERMISSIONS.QUALITY_INSPECTION_EXECUTE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
