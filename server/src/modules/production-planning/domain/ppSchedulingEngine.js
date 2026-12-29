@@ -269,8 +269,8 @@ function runFiniteCapacityScheduler({
     }
 
     // Operation / Work-center scheduling
-    let schedStart = horizonStart;
-    let schedEnd = horizonStart;
+    let schedStart = null;
+    let schedEnd = null;
     let totalDurationDec = toDecimal('0');
     let dayCursorIdx = 0;
 
@@ -315,10 +315,10 @@ function runFiniteCapacityScheduler({
           utilizationPct: utilPct.toFixed(2),
           isOverloaded: isOver
         });
-        if (targetDate > schedEnd) schedEnd = targetDate;
+        if (!schedStart || targetDate < schedStart) schedStart = targetDate;
+        if (!schedEnd || targetDate > schedEnd) schedEnd = targetDate;
       } else {
         // FINITE_CAPACITY: spread forward across working days without exceeding capacity until horizon ends
-        let allocatedOnAnyDay = false;
         while (remainingOpMins.gt(0) && dayCursorIdx < dates.length) {
           const dayIso = dates[dayCursorIdx];
           const cap = getCap(op.workCenterId, dayIso);
@@ -326,7 +326,6 @@ function runFiniteCapacityScheduler({
           const free = cap.minus(used);
 
           if (free.gt(0)) {
-            allocatedOnAnyDay = true;
             const take = remainingOpMins.lte(free) ? remainingOpMins : free;
             const nextUsed = used.plus(take);
             dailyUsedMins.set(`${op.workCenterId}|${dayIso}`, nextUsed);
@@ -358,10 +357,8 @@ function runFiniteCapacityScheduler({
               isOverloaded: false
             });
 
-            if (dayIso < schedStart || (plannedOrders.length === 0 && !allocatedOnAnyDay)) {
-              schedStart = dayIso;
-            }
-            if (dayIso > schedEnd) schedEnd = dayIso;
+            if (!schedStart || dayIso < schedStart) schedStart = dayIso;
+            if (!schedEnd || dayIso > schedEnd) schedEnd = dayIso;
             if (remainingOpMins.gt(0)) {
               dayCursorIdx += 1;
             }
@@ -383,20 +380,24 @@ function runFiniteCapacityScheduler({
             exceptionDate: lastDay,
             message: `Insufficient finite capacity within ${horizonStart}..${horizonEnd} for ${d.productSku || d.productId}: ${remainingOpMins.toFixed(1)} min unscheduled.`
           });
+          if (!schedStart) schedStart = lastDay;
           schedEnd = lastDay;
         }
       }
     }
 
-    if (schedEnd > d.requiredDate) {
+    const effectiveStart = schedStart || horizonStart;
+    const effectiveEnd = schedEnd || effectiveStart;
+
+    if (effectiveEnd > d.requiredDate) {
       exceptions.push({
         plannedOrderIndex,
         workCenterId: null,
         productId: d.productId,
         exceptionType: 'PAST_DUE_DEMAND',
         severity: 'WARNING',
-        exceptionDate: schedEnd,
-        message: `Scheduled completion (${schedEnd}) exceeds required date (${d.requiredDate}) for ${d.productSku || d.productId}.`
+        exceptionDate: effectiveEnd,
+        message: `Scheduled completion (${effectiveEnd}) exceeds required date (${d.requiredDate}) for ${d.productSku || d.productId}.`
       });
     }
 
@@ -415,8 +416,8 @@ function runFiniteCapacityScheduler({
       priority: d.priority || 'NORMAL',
       priorityScore: PRIORITY_SCORES[d.priority] || 50,
       requiredDate: d.requiredDate,
-      scheduledStartDate: schedStart <= schedEnd ? schedStart : schedEnd,
-      scheduledEndDate: schedEnd >= schedStart ? schedEnd : schedStart,
+      scheduledStartDate: effectiveStart <= effectiveEnd ? effectiveStart : effectiveEnd,
+      scheduledEndDate: effectiveEnd >= effectiveStart ? effectiveEnd : effectiveStart,
       estimatedDurationMinutes: formatQuantity(totalDurationDec),
       currencyCode: d.currencyCode || 'PKR',
       estimatedCost: roundedCost,
