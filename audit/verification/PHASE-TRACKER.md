@@ -345,10 +345,11 @@
 | Phase 38 — Payroll (`0033`) | Verified | `ADR-036`, `server/src/modules/hr-payroll/`, `client/src/app/payroll/`, `test_phase_38.js` (`36/36`), `hrPayrollEngine.test.js` (`3/3`), `payrollManagement.test.js` (`1/1`), `PHASE-38-VERIFICATION-REPORT.md` |
 | Phase 39 — Manufacturing & MRP (`0034`) | Verified | `ADR-037`, `server/src/modules/manufacturing/`, `client/src/app/manufacturing/`, `test_phase_39.js` (`37/37`), `manufacturingMrpEngine.test.js` (`4/4`), `manufacturingMrp.test.js` (`1/1`), `PHASE-39-VERIFICATION-REPORT.md` |
 | Phase 40 — Bill of Materials & Product Structures (`0035`) | Verified | `ADR-038`, `server/src/modules/bom/`, `client/src/app/bom/`, `test_phase_40.js` (`30/30`), `bomEngine.test.js` (`4/4`), `bomStructures.test.js` (`1/1`), `PHASE-40-VERIFICATION-REPORT.md` |
+| Phase 41 — Production Planning & Scheduling (`0036`) | Verified | `ADR-039`, `server/src/modules/production-planning/`, `client/src/app/planning/`, `test_phase_41.js` (`29/29`), `productionPlanningEngine.test.js` (`4/4`), `productionPlanning.test.js` (`1/1`), `PHASE-41-VERIFICATION-REPORT.md` |
 
 ---
 
-## 30. What Needs to Be Done Next (Phase 41: Production Planning & Scheduling)
+## 30. What Needs to Be Done Next (Phase 42: Quality Management)
 
-1. Proceed directly on `main` to **Phase 41 — Production Planning and Scheduling** (`docs/PHASES.md` Phase 41, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 23, `docs/modules/23-MODULES-SPECIFICATION.md` Module 24).
-2. Implement demand plans, capacity calendars & bottleneck checks, finite/capacity-aware production schedules, rescheduling without mutating released orders, and controlled release into committed Manufacturing Orders.
+1. Proceed directly on `main` to **Phase 42 — Quality Management** (`docs/PHASES.md` Phase 42, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 24, `docs/modules/23-MODULES-SPECIFICATION.md` Module 25).
+2. Implement inspection plans, quality checkpoints & acceptance criteria, sampling/inspection results, pass/fail/nonconformance CAPA dispositions, and quality hold integration with inventory and production.
