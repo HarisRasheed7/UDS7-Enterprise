@@ -714,6 +714,26 @@ function buildCommandCenterCatalog() {
       href: '/bom',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.BOM_BOM_MANAGE
+    },
+    {
+      id: 'action-open-planning',
+      kind: 'NAVIGATION',
+      label: 'Open Production Planning & Scheduling',
+      description:
+        'Manage capacity calendars, demand inputs, finite-capacity schedules, bottlenecks, and release to MOs',
+      href: '/planning',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.PLANNING_SCHEDULE_VIEW
+    },
+    {
+      id: 'action-create-schedule',
+      kind: 'QUICK_CREATE',
+      label: 'Generate Production Schedule',
+      description:
+        'Compute capacity-aware planned orders and bottleneck alerts without mutating stock',
+      href: '/planning',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.PLANNING_SCHEDULE_MANAGE
     }
   ];
 }

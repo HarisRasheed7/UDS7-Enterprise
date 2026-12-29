@@ -39,6 +39,7 @@ const { registerHrTimeRoutes } = require('./modules/hr-time');
 const { registerHrPayrollRoutes } = require('./modules/hr-payroll');
 const { registerManufacturingRoutes } = require('./modules/manufacturing');
 const { registerBomRoutes } = require('./modules/bom');
+const { registerProductionPlanningRoutes } = require('./modules/production-planning');
 const { TenantCache } = require('./tenancy');
 const { OperationalTelemetryTracker, registerResponseTelemetry } = require('./observability');
 const {
@@ -272,6 +273,11 @@ function createServerApp(options = {}) {
         tenantCache
       });
       await registerBomRoutes(v1, {
+        config,
+        pool: options.dbPool || null,
+        tenantCache
+      });
+      await registerProductionPlanningRoutes(v1, {
         config,
         pool: options.dbPool || null,
         tenantCache

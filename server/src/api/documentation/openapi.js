@@ -4050,6 +4050,89 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'CSV BOM export downloaded' } }
         }
+      },
+      '/planning/capacity-calendars': {
+        get: {
+          summary: 'List work-center shift & maintenance capacity calendars',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Capacity calendars returned' } }
+        },
+        put: {
+          summary: 'Upsert work-center daily/weekday shift capacity and maintenance blocks',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Capacity calendar saved' } }
+        }
+      },
+      '/planning/demand-plans': {
+        get: {
+          summary: 'List active demand forecasts and MPS demand inputs',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Demand plans returned' } }
+        },
+        post: {
+          summary: 'Create a prioritized demand forecast entry for finite scheduling',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Demand plan created' } }
+        }
+      },
+      '/planning/schedules': {
+        get: {
+          summary: 'List finite-capacity production schedules',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Production schedules returned' } }
+        },
+        post: {
+          summary: 'Generate non-mutating production schedule with bottleneck & shortage detection',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Schedule generated' } }
+        }
+      },
+      '/planning/schedules/{id}/decide': {
+        post: {
+          summary: 'Approve, reject, or supersede a production schedule (SoD maker-checker)',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Schedule decided' } }
+        }
+      },
+      '/planning/schedules/{id}/replan': {
+        post: {
+          summary:
+            'Re-plan schedule after stock/capacity changes while preserving released Manufacturing Orders',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Schedule re-planned safely' } }
+        }
+      },
+      '/planning/planned-orders/{id}/reschedule': {
+        post: {
+          summary: 'Reschedule an un-released planned order cleanly',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Planned order rescheduled' } }
+        }
+      },
+      '/planning/planned-orders/{id}/release': {
+        post: {
+          summary: 'Release an approved planned order into a committed Manufacturing Order cleanly',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Planned order released into MO' } }
+        }
+      },
+      '/planning/schedules/{id}/export': {
+        get: {
+          summary: 'Export production schedule and planned order timeline as CSV (audited)',
+          tags: ['Production Planning & Scheduling'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV schedule downloaded' } }
+        }
       }
     }
   };
