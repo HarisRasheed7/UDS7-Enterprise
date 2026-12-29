@@ -330,28 +330,28 @@ function validateDispositionTransition({ inspection, disposition, actorUserId })
     case 'QUARANTINE':
       return {
         nextStatus: 'FAILED',
-        targetLotQcStatus: 'QUARANTINE',
+        targetLotQcStatus: 'QUARANTINED',
         shouldCreateHold: true,
         holdType: 'QUARANTINE'
       };
     case 'REJECT':
       return {
         nextStatus: 'FAILED',
-        targetLotQcStatus: 'HOLD',
+        targetLotQcStatus: 'QUARANTINED',
         shouldCreateHold: true,
         holdType: 'QUALITY_HOLD'
       };
     case 'REWORK':
       return {
         nextStatus: 'FAILED',
-        targetLotQcStatus: 'HOLD',
+        targetLotQcStatus: 'QUARANTINED',
         shouldCreateHold: true,
         holdType: 'REWORK_HOLD'
       };
     case 'SCRAP':
       return {
         nextStatus: 'FAILED',
-        targetLotQcStatus: 'HOLD',
+        targetLotQcStatus: 'QUARANTINED',
         shouldCreateHold: true,
         holdType: 'SCRAP_HOLD'
       };

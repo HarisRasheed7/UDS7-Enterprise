@@ -1,7 +1,7 @@
 'use strict';
 
 const { z } = require('zod');
-const { parseDecimalString, parsePositiveDecimalString } = require('./inventorySchemas');
+const { parsePositiveDecimalString } = require('./inventorySchemas');
 
 const QM_INSPECTION_STAGES = Object.freeze(['INCOMING', 'IN_PROCESS', 'FINAL', 'RETURN_REVIEW']);
 const QM_SAMPLING_TYPES = Object.freeze(['FIXED_QTY', 'PERCENTAGE', 'FULL_100']);
@@ -70,15 +70,15 @@ const positiveDecimalField = z.union([z.string(), z.number()]).transform((val, c
 });
 
 const nonNegativeDecimalField = z.union([z.string(), z.number()]).transform((val, ctx) => {
-  const parsed = parseDecimalString(val, { min: 0, maxScale: 4 });
-  if (parsed === null) {
+  const str = String(val).trim();
+  if (!/^\d+(?:\.\d{1,4})?$/.test(str)) {
     ctx.addIssue({
       code: 'custom',
       message: 'Value must be a non-negative decimal with at most 4 decimal places.'
     });
     return z.NEVER;
   }
-  return parsed;
+  return Number(str).toFixed(4);
 });
 
 const nullableDecimalField = z

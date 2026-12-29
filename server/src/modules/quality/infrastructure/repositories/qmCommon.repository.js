@@ -79,7 +79,7 @@ async function findBranchById(client, organizationId, branchId) {
 
 async function findProductById(client, organizationId, productId) {
   const { rows } = await client.query(
-    `SELECT id, sku, name, product_type, category_id, default_uom_id, track_batch, status
+    `SELECT id, sku, name, product_type, category_id, default_uom_id, tracking_type, status
      FROM products
      WHERE organization_id = $1 AND id = $2
      LIMIT 1`,

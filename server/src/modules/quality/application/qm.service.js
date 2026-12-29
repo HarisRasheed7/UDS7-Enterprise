@@ -2,9 +2,9 @@
 
 const { stringify } = require('csv-stringify/sync');
 const { PERMISSIONS } = require('@platform/shared');
-const { withTenantTransaction } = require('../../../tenancy');
+const { withTenantTransaction } = require('../../../database');
 const { BusinessRuleError, ConflictError, NotFoundError } = require('../../../utils/errors');
-const warehouseService = require('../../warehouse');
+const { warehouseService } = require('../../warehouse');
 const domain = require('../domain');
 const repo = require('../infrastructure/repositories');
 const {
@@ -792,10 +792,9 @@ async function createQualityHold({
     });
 
     if (created.lot_id) {
-      const targetQc = payload.holdType === 'QUARANTINE' ? 'QUARANTINE' : 'HOLD';
       await warehouseService.updateLotQcStatusInTx(client, tenantContext, {
         lotId: created.lot_id,
-        payload: { qcStatus: targetQc, qcNotes: payload.reason },
+        payload: { qcStatus: 'QUARANTINED', qcNotes: payload.reason },
         context
       });
     }
