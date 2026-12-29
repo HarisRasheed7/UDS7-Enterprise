@@ -628,6 +628,59 @@ async function postReceipt({
   });
 }
 
+async function assertNoActiveQualityHoldInTx(
+  client,
+  organizationId,
+  {
+    locationId,
+    productId,
+    batchNumber = null,
+    requestedQty = '0.0000',
+    lockedBalancesMap = null,
+    compositeKey = null,
+    availableQty = null
+  }
+) {
+  const { rows: activeHolds } = await client.query(
+    `SELECT hold_number, hold_type, batch_number, held_qty, reason
+     FROM qm_quality_holds
+     WHERE organization_id = $1
+       AND status = 'ACTIVE'
+       AND product_id = $2
+       AND location_id = $3
+       AND ($4::varchar IS NULL OR batch_number IS NULL OR batch_number = $4::varchar)
+     ORDER BY placed_at ASC`,
+    [organizationId, productId, locationId, batchNumber || null]
+  );
+
+  if (activeHolds.length === 0) return;
+
+  const exactOrWildcard = activeHolds.find(
+    (h) => !h.batch_number || (batchNumber && h.batch_number === batchNumber)
+  );
+  if (exactOrWildcard) {
+    throw new BusinessRuleError(
+      `Stock consumption blocked by active quality hold ${exactOrWildcard.hold_number} (${exactOrWildcard.hold_type}): ${exactOrWildcard.reason}`
+    );
+  }
+
+  // Batch-less issue: verify unheld available stock covers the requested quantity
+  let currentAvailable = availableQty ? toDecimal(availableQty) : null;
+  if (!currentAvailable && lockedBalancesMap && compositeKey) {
+    const bal = lockedBalancesMap.get(compositeKey);
+    if (bal) {
+      currentAvailable = toDecimal(bal.on_hand_qty).minus(toDecimal(bal.reserved_qty));
+    }
+  }
+  const heldTotal = activeHolds.reduce((acc, h) => acc.plus(toDecimal(h.held_qty)), toDecimal('0'));
+  if (!currentAvailable || currentAvailable.minus(heldTotal).lt(toDecimal(requestedQty))) {
+    const blocker = activeHolds[0];
+    throw new BusinessRuleError(
+      `Unheld stock insufficient due to active quality hold ${blocker.hold_number} (${blocker.held_qty} held): ${blocker.reason}`
+    );
+  }
+}
+
 async function postIssueInTx(
   client,
   tenantContext,
@@ -698,6 +751,18 @@ async function postIssueInTx(
     }
 
     const lockedBalancesMap = await lockAllBalancesInOrder(client, orgId, slots);
+    if (!payload.allowQualityHoldOverride) {
+      for (const slot of slots) {
+        await assertNoActiveQualityHoldInTx(client, orgId, {
+          locationId: slot.locationId,
+          productId: slot.productId,
+          batchNumber: slot.batchNumber || null,
+          requestedQty: slot.baseQuantity,
+          lockedBalancesMap,
+          compositeKey: `${slot.locationId}|${slot.productId}|${slot.variantId || domain.ZERO_UUID}|${slot.trackingKey}`
+        });
+      }
+    }
     const txNumber = await repo.allocateSequenceNumber(client, orgId, 'ISSUE', 'ISS');
 
     const txRow = await repo.insertTransaction(client, {
@@ -1692,6 +1757,21 @@ async function createReservationInTx(
         throw new BusinessRuleError(
           `Insufficient available stock to reserve "${product.sku}": requested ${conversion.baseQuantity}, available ${formatQuantity(availDec)}.`
         );
+      }
+
+      if (!payload.allowQualityHoldOverride) {
+        try {
+          await assertNoActiveQualityHoldInTx(client, orgId, {
+            locationId: location.id,
+            productId: product.id,
+            batchNumber: payload.batchNumber || null,
+            requestedQty: conversion.baseQuantity,
+            availableQty: formatQuantity(availDec)
+          });
+        } catch (err) {
+          await repo.disableEngineBalanceWrite(client);
+          throw err;
+        }
       }
 
       const nextReserved = formatQuantity(toDecimal(lockedBalance.reserved_qty).plus(reqDec));

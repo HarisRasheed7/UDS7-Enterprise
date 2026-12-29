@@ -4133,6 +4133,126 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'CSV schedule downloaded' } }
         }
+      },
+      '/quality/overview': {
+        get: {
+          summary: 'Get quality management metrics, recent inspections, holds, and open NCRs',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Quality overview returned' } }
+        }
+      },
+      '/quality/plans': {
+        get: {
+          summary: 'List quality inspection plans and checkpoint criteria',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Inspection plans returned' } }
+        },
+        post: {
+          summary: 'Create a new quality inspection plan with ordered checkpoints',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Inspection plan created' } }
+        }
+      },
+      '/quality/inspections': {
+        get: {
+          summary: 'List quality inspections',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Quality inspections returned' } }
+        },
+        post: {
+          summary: 'Create quality inspection for incoming receipt, production run, lot, or return',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Quality inspection created' } }
+        }
+      },
+      '/quality/inspections/{id}/results': {
+        post: {
+          summary: 'Record checkpoint measurements and evaluate pass/fail acceptance',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Checkpoint results recorded' } }
+        }
+      },
+      '/quality/inspections/{id}/disposition': {
+        post: {
+          summary: 'Approve final disposition (SoD maker-checker, COA or Hold/NCR)',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Inspection dispositioned' } }
+        }
+      },
+      '/quality/inspections/{id}/certificate': {
+        get: {
+          summary: 'Retrieve Certificate of Analysis (COA) for accepted inspection',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Certificate of Analysis returned' } }
+        }
+      },
+      '/quality/inspections/export': {
+        get: {
+          summary: 'Export quality inspections ledger as audited CSV',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV inspections downloaded' } }
+        }
+      },
+      '/quality/holds': {
+        get: {
+          summary: 'List quality holds and quarantine blocks',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Quality holds returned' } }
+        },
+        post: {
+          summary: 'Place manual quality hold or quarantine on product/location/batch',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Quality hold placed' } }
+        }
+      },
+      '/quality/holds/{id}/resolve': {
+        post: {
+          summary: 'Release, override (with evidence), or scrap an active quality hold',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Quality hold resolved' } }
+        }
+      },
+      '/quality/ncr': {
+        get: {
+          summary: 'List Nonconformance Reports (NCR)',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'NCRs returned' } }
+        },
+        post: {
+          summary: 'Create a Nonconformance Report (NCR)',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'NCR created' } }
+        }
+      },
+      '/quality/ncr/{id}/capa': {
+        post: {
+          summary: 'Create Corrective or Preventive Action (CAPA) linked to an NCR',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'CAPA created' } }
+        }
+      },
+      '/quality/capa/{id}': {
+        patch: {
+          summary: 'Update or verify a CAPA record status',
+          tags: ['Quality Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CAPA updated' } }
+        }
       }
     }
   };

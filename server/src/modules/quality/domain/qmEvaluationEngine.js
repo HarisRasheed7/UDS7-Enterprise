@@ -1,8 +1,8 @@
 'use strict';
 
 const Decimal = require('decimal.js');
-const { AppError } = require('../../../shared/errors/appError');
-const { ERROR_CODES, HTTP_STATUS } = require('../../../../../shared');
+const { AppError } = require('../../../utils/errors');
+const { ERROR_CODES, HTTP_STATUS } = require('@platform/shared');
 
 function toDec(value, fallback = '0') {
   if (value === null || value === undefined || value === '') {
@@ -437,7 +437,19 @@ function validateCapaTransition({ capa, nextStatus }) {
   }
 }
 
+function assertVersionMatch(currentVersion, expectedVersion, entityName = 'quality record') {
+  if (expectedVersion === undefined || expectedVersion === null) return;
+  if (Number(currentVersion) !== Number(expectedVersion)) {
+    throw new AppError({
+      statusCode: HTTP_STATUS.CONFLICT,
+      code: ERROR_CODES.CONFLICT,
+      message: `Stale version on ${entityName}: expected v${expectedVersion}, found v${currentVersion}.`
+    });
+  }
+}
+
 module.exports = {
+  assertVersionMatch,
   computeSampleQty,
   validateCheckpointDefinitions,
   evaluateCheckpointMeasurement,

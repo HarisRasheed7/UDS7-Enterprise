@@ -2267,6 +2267,43 @@ async function upsertLot({ pool, tenantContext, tenantCache = null, payload, con
   });
 }
 
+async function updateLotQcStatusInTx(client, tenantContext, { lotId, payload, context = {} }) {
+  const existing = await repo.findLotById(client, tenantContext.organizationId, lotId);
+  if (!existing) throw new NotFoundError('Lot/Batch record was not found.');
+
+  await repo.updateLotQcStatus(client, {
+    organizationId: tenantContext.organizationId,
+    lotId,
+    qcStatus: payload.qcStatus,
+    qcNotes: payload.qcNotes,
+    actorUserId: tenantContext.userId || null
+  });
+
+  await repo.insertTraceEvent(client, {
+    organizationId: tenantContext.organizationId,
+    productId: existing.product_id,
+    variantId: existing.variant_id || null,
+    lotId,
+    eventType: `LOT_QC_${payload.qcStatus}`,
+    actorUserId: tenantContext.userId || null,
+    notes: payload.qcNotes || `QC status updated from ${existing.qc_status} to ${payload.qcStatus}`
+  });
+
+  const hydrated = await repo.findLotById(client, tenantContext.organizationId, lotId);
+  const body = domain.serializeLot(hydrated);
+
+  await emitWarehouseAuditAndOutbox(client, tenantContext, {
+    action: 'WAREHOUSE_LOT_QC_UPDATED',
+    entityType: 'WAREHOUSE_LOT',
+    entityId: lotId,
+    summary: `Updated lot "${existing.batch_number}" QC status -> ${payload.qcStatus}`,
+    previousState: domain.serializeLot(existing),
+    newState: body,
+    context
+  });
+  return body;
+}
+
 async function updateLotQcStatus({
   pool,
   tenantContext,
@@ -2281,43 +2318,9 @@ async function updateLotQcStatus({
     permissionCode: PERMISSIONS.WAREHOUSE_TRACEABILITY_MANAGE,
     tenantCache
   });
-  return withTenantTransaction(pool, tenantContext, async (client) => {
-    const existing = await repo.findLotById(client, tenantContext.organizationId, lotId);
-    if (!existing) throw new NotFoundError('Lot/Batch record was not found.');
-
-    await repo.updateLotQcStatus(client, {
-      organizationId: tenantContext.organizationId,
-      lotId,
-      qcStatus: payload.qcStatus,
-      qcNotes: payload.qcNotes,
-      actorUserId: tenantContext.userId || null
-    });
-
-    await repo.insertTraceEvent(client, {
-      organizationId: tenantContext.organizationId,
-      productId: existing.product_id,
-      variantId: existing.variant_id || null,
-      lotId,
-      eventType: `LOT_QC_${payload.qcStatus}`,
-      actorUserId: tenantContext.userId || null,
-      notes:
-        payload.qcNotes || `QC status updated from ${existing.qc_status} to ${payload.qcStatus}`
-    });
-
-    const hydrated = await repo.findLotById(client, tenantContext.organizationId, lotId);
-    const body = domain.serializeLot(hydrated);
-
-    await emitWarehouseAuditAndOutbox(client, tenantContext, {
-      action: 'WAREHOUSE_LOT_QC_UPDATED',
-      entityType: 'WAREHOUSE_LOT',
-      entityId: lotId,
-      summary: `Updated lot "${existing.batch_number}" QC status -> ${payload.qcStatus}`,
-      previousState: domain.serializeLot(existing),
-      newState: body,
-      context
-    });
-    return body;
-  });
+  return withTenantTransaction(pool, tenantContext, (client) =>
+    updateLotQcStatusInTx(client, tenantContext, { lotId, payload, context })
+  );
 }
 
 async function getTraceabilityOverview({ pool, tenantContext, tenantCache = null, query = {} }) {
@@ -2366,5 +2369,6 @@ module.exports = {
   reconcileWarehouseBins,
   upsertLot,
   updateLotQcStatus,
+  updateLotQcStatusInTx,
   getTraceabilityOverview
 };

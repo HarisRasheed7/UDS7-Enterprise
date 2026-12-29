@@ -734,6 +734,26 @@ function buildCommandCenterCatalog() {
       href: '/planning',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.PLANNING_SCHEDULE_MANAGE
+    },
+    {
+      id: 'action-open-quality',
+      kind: 'NAVIGATION',
+      label: 'Open Quality Management',
+      description:
+        'Manage inspection plans, incoming/in-process QC, quality holds, NCRs, CAPA, and COAs',
+      href: '/quality',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.QUALITY_QUALITY_VIEW
+    },
+    {
+      id: 'action-create-inspection',
+      kind: 'QUICK_CREATE',
+      label: 'Create Quality Inspection',
+      description:
+        'Execute sample checkpoint measurements and enforce lot disposition/quarantine holds',
+      href: '/quality',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.QUALITY_INSPECTION_EXECUTE
     }
   ];
 }
