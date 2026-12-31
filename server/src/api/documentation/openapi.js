@@ -4253,6 +4253,86 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'CAPA updated' } }
         }
+      },
+      '/scm/overview': {
+        get: {
+          summary: 'Get supply chain KPIs, recent replenishment runs, scorecards, and open risks',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'SCM overview returned' } }
+        }
+      },
+      '/scm/policies': {
+        get: {
+          summary: 'List multi-location safety stock, reorder point, min/max, and EOQ policies',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Replenishment policies returned' } }
+        },
+        post: {
+          summary: 'Create a replenishment policy',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Replenishment policy created' } }
+        }
+      },
+      '/scm/replenishment-runs': {
+        get: {
+          summary: 'List explainable non-mutating replenishment simulation runs',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Replenishment runs returned' } }
+        },
+        post: {
+          summary:
+            'Execute supply-demand replenishment simulation across inventory, POs, SOs & MOs',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Replenishment run created cleanly' } }
+        }
+      },
+      '/scm/replenishment-runs/{id}/decide': {
+        post: {
+          summary: 'Submit, approve (SoD maker-checker), reject, or supersede a replenishment run',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Run status updated' } }
+        }
+      },
+      '/scm/replenishment-runs/{id}/export': {
+        get: {
+          summary: 'Export replenishment recommendations CSV (audited)',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV export downloaded' } }
+        }
+      },
+      '/scm/recommendations/{id}/convert': {
+        post: {
+          summary:
+            'Convert approved replenishment recommendation to Purchase Requisition or Transfer',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Recommendation converted to formal document' } }
+        }
+      },
+      '/scm/supplier-scorecards/evaluate': {
+        post: {
+          summary:
+            'Compute supplier scorecard from authoritative PO, receipt, and quality inspection history',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Supplier scorecard created' } }
+        }
+      },
+      '/scm/risks/scan': {
+        post: {
+          summary:
+            'Scan policies, stock shortfalls, lead times, and quality rates for supply chain risks',
+          tags: ['Supply Chain Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Risk scan summary returned' } }
+        }
       }
     }
   };

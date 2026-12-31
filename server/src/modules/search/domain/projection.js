@@ -754,6 +754,26 @@ function buildCommandCenterCatalog() {
       href: '/quality',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.QUALITY_INSPECTION_EXECUTE
+    },
+    {
+      id: 'action-open-scm',
+      kind: 'NAVIGATION',
+      label: 'Open Supply Chain Management',
+      description:
+        'Coordinate safety stock/EOQ policies, explainable replenishment runs, supplier scorecards, and supply risks',
+      href: '/supply-chain',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.SCM_SUPPLY_CHAIN_VIEW
+    },
+    {
+      id: 'action-run-replenishment',
+      kind: 'QUICK_CREATE',
+      label: 'Run Supply Replenishment Plan',
+      description:
+        'Evaluate inventory balances, incoming POs, sales & manufacturing demand cleanly without mutating stock',
+      href: '/supply-chain',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.SCM_PLAN_RUN
     }
   ];
 }
