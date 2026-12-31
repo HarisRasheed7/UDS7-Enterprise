@@ -1426,6 +1426,126 @@ async function suggestPickAllocation({
   });
 }
 
+async function createWarehouseTransferInTx(
+  client,
+  { pool, tenantContext, tenantCache = null, payload, context = {} }
+) {
+  const orgId = tenantContext.organizationId;
+  const srcWh = await assertWarehouseExistsAndAuthorized({
+    pool,
+    client,
+    tenantContext,
+    tenantCache,
+    warehouseId: payload.sourceWarehouseId,
+    permissionCode: PERMISSIONS.WAREHOUSE_TRANSFERS_MANAGE,
+    capability: 'can_transfer_out',
+    requireActiveStatus: true
+  });
+  const destWh = await assertWarehouseExistsAndAuthorized({
+    pool,
+    client,
+    tenantContext,
+    tenantCache,
+    warehouseId: payload.destinationWarehouseId,
+    permissionCode: PERMISSIONS.WAREHOUSE_TRANSFERS_MANAGE,
+    capability: 'can_transfer_in',
+    requireActiveStatus: true
+  });
+
+  const resolvedLines = [];
+  for (let i = 0; i < payload.lines.length; i++) {
+    const line = payload.lines[i];
+    const { product, conversions } = await repo.findProductAndConversions(
+      client,
+      orgId,
+      line.productId
+    );
+    if (!product) throw new NotFoundError('Transfer line product was not found.');
+
+    const uomId = line.uomId || product.default_uom_id;
+    inventoryDomain.resolveUomConversion({
+      enteredQuantity: line.quantity,
+      enteredUomId: uomId,
+      productBaseUomId: product.default_uom_id,
+      conversions
+    });
+
+    const lot = await resolveLineLotAndSerialsInTx(client, orgId, line, {
+      createMissingLot: false
+    });
+    domain.assertLotEligibleForUse(lot, { allowRestrictedLot: false });
+
+    if (line.sourceBinId) {
+      const srcBin = await repo.findBinById(client, orgId, srcWh.id, line.sourceBinId);
+      domain.assertBinCanPick(srcBin, { allowQuarantineBin: false });
+    }
+    if (line.destinationBinId) {
+      const destBin = await repo.findBinById(client, orgId, destWh.id, line.destinationBinId);
+      if (!destBin || destBin.status !== 'ACTIVE' || !destBin.is_receivable) {
+        throw new BusinessRuleError('Destination bin must be active and receivable.');
+      }
+    }
+
+    resolvedLines.push({
+      lineNumber: i + 1,
+      product,
+      uomId,
+      line,
+      lot
+    });
+  }
+
+  const trfNum = await repo.allocateSequenceNumber(client, orgId, 'TRANSFER', 'WTRF');
+  const initialStatus = payload.submitForApproval ? 'REQUESTED' : 'DRAFT';
+  const trfRow = await repo.insertTransfer(client, {
+    organizationId: orgId,
+    transferNumber: trfNum,
+    sourceWarehouseId: srcWh.id,
+    destinationWarehouseId: destWh.id,
+    transferMode: payload.transferMode,
+    status: initialStatus,
+    priority: payload.priority,
+    expectedDeliveryAt: payload.expectedDeliveryAt || null,
+    requestedBy: tenantContext.userId || null,
+    notes: payload.notes || null,
+    idempotencyKey: payload.idempotencyKey || null
+  });
+
+  for (const item of resolvedLines) {
+    await repo.insertTransferLine(client, {
+      organizationId: orgId,
+      transferId: trfRow.id,
+      lineNumber: item.lineNumber,
+      productId: item.product.id,
+      variantId: item.line.variantId || null,
+      uomId: item.uomId,
+      requestedQty: item.line.quantity,
+      sourceBinId: item.line.sourceBinId || null,
+      destinationBinId: item.line.destinationBinId || null,
+      lotId: item.lot?.id || null,
+      batchNumber: item.lot?.batch_number || item.line.batchNumber || null,
+      serialNumbers: item.line.serialNumbers || [],
+      expiryDate: item.lot?.expiry_date || item.line.expiryDate || null,
+      notes: item.line.notes || null
+    });
+  }
+
+  const hydrated = await repo.findTransferById(client, orgId, trfRow.id);
+  const lines = await repo.listTransferLines(client, orgId, trfRow.id);
+  const body = domain.serializeTransfer(hydrated, lines);
+
+  await emitWarehouseAuditAndOutbox(client, tenantContext, {
+    action: 'WAREHOUSE_TRANSFER_CREATED',
+    entityType: 'WAREHOUSE_TRANSFER',
+    entityId: trfRow.id,
+    summary: `Created ${payload.transferMode} warehouse transfer ${trfNum} (${srcWh.code} -> ${destWh.code})`,
+    newState: body,
+    context
+  });
+
+  return body;
+}
+
 async function createWarehouseTransfer({
   pool,
   tenantContext,
@@ -1434,122 +1554,9 @@ async function createWarehouseTransfer({
   context = {}
 }) {
   return executeWithDeadlockRetry(() =>
-    withTenantTransaction(pool, tenantContext, async (client) => {
-      const orgId = tenantContext.organizationId;
-      const srcWh = await assertWarehouseExistsAndAuthorized({
-        pool,
-        client,
-        tenantContext,
-        tenantCache,
-        warehouseId: payload.sourceWarehouseId,
-        permissionCode: PERMISSIONS.WAREHOUSE_TRANSFERS_MANAGE,
-        capability: 'can_transfer_out',
-        requireActiveStatus: true
-      });
-      const destWh = await assertWarehouseExistsAndAuthorized({
-        pool,
-        client,
-        tenantContext,
-        tenantCache,
-        warehouseId: payload.destinationWarehouseId,
-        permissionCode: PERMISSIONS.WAREHOUSE_TRANSFERS_MANAGE,
-        capability: 'can_transfer_in',
-        requireActiveStatus: true
-      });
-
-      const resolvedLines = [];
-      for (let i = 0; i < payload.lines.length; i++) {
-        const line = payload.lines[i];
-        const { product, conversions } = await repo.findProductAndConversions(
-          client,
-          orgId,
-          line.productId
-        );
-        if (!product) throw new NotFoundError('Transfer line product was not found.');
-
-        const uomId = line.uomId || product.default_uom_id;
-        inventoryDomain.resolveUomConversion({
-          enteredQuantity: line.quantity,
-          enteredUomId: uomId,
-          productBaseUomId: product.default_uom_id,
-          conversions
-        });
-
-        const lot = await resolveLineLotAndSerialsInTx(client, orgId, line, {
-          createMissingLot: false
-        });
-        domain.assertLotEligibleForUse(lot, { allowRestrictedLot: false });
-
-        if (line.sourceBinId) {
-          const srcBin = await repo.findBinById(client, orgId, srcWh.id, line.sourceBinId);
-          domain.assertBinCanPick(srcBin, { allowQuarantineBin: false });
-        }
-        if (line.destinationBinId) {
-          const destBin = await repo.findBinById(client, orgId, destWh.id, line.destinationBinId);
-          if (!destBin || destBin.status !== 'ACTIVE' || !destBin.is_receivable) {
-            throw new BusinessRuleError('Destination bin must be active and receivable.');
-          }
-        }
-
-        resolvedLines.push({
-          lineNumber: i + 1,
-          product,
-          uomId,
-          line,
-          lot
-        });
-      }
-
-      const trfNum = await repo.allocateSequenceNumber(client, orgId, 'TRANSFER', 'WTRF');
-      const initialStatus = payload.submitForApproval ? 'REQUESTED' : 'DRAFT';
-      const trfRow = await repo.insertTransfer(client, {
-        organizationId: orgId,
-        transferNumber: trfNum,
-        sourceWarehouseId: srcWh.id,
-        destinationWarehouseId: destWh.id,
-        transferMode: payload.transferMode,
-        status: initialStatus,
-        priority: payload.priority,
-        expectedDeliveryAt: payload.expectedDeliveryAt || null,
-        requestedBy: tenantContext.userId || null,
-        notes: payload.notes || null,
-        idempotencyKey: payload.idempotencyKey || null
-      });
-
-      for (const item of resolvedLines) {
-        await repo.insertTransferLine(client, {
-          organizationId: orgId,
-          transferId: trfRow.id,
-          lineNumber: item.lineNumber,
-          productId: item.product.id,
-          variantId: item.line.variantId || null,
-          uomId: item.uomId,
-          requestedQty: item.line.quantity,
-          sourceBinId: item.line.sourceBinId || null,
-          destinationBinId: item.line.destinationBinId || null,
-          lotId: item.lot?.id || null,
-          batchNumber: item.lot?.batch_number || item.line.batchNumber || null,
-          serialNumbers: item.line.serialNumbers || [],
-          expiryDate: item.lot?.expiry_date || item.line.expiryDate || null,
-          notes: item.line.notes || null
-        });
-      }
-
-      const hydrated = await repo.findTransferById(client, orgId, trfRow.id);
-      const lines = await repo.listTransferLines(client, orgId, trfRow.id);
-      const body = domain.serializeTransfer(hydrated, lines);
-
-      await emitWarehouseAuditAndOutbox(client, tenantContext, {
-        action: 'WAREHOUSE_TRANSFER_CREATED',
-        entityType: 'WAREHOUSE_TRANSFER',
-        entityId: trfRow.id,
-        summary: `Created ${payload.transferMode} warehouse transfer ${trfNum} (${srcWh.code} -> ${destWh.code})`,
-        newState: body,
-        context
-      });
-
-      return body;
-    })
+    withTenantTransaction(pool, tenantContext, (client) =>
+      createWarehouseTransferInTx(client, { pool, tenantContext, tenantCache, payload, context })
+    )
   );
 }
 
@@ -2360,6 +2367,7 @@ module.exports = {
   pickAndIssueFromWarehouseInTx,
   suggestPickAllocation,
   createWarehouseTransfer,
+  createWarehouseTransferInTx,
   decideWarehouseTransfer,
   dispatchWarehouseTransfer,
   receiveWarehouseTransfer,
