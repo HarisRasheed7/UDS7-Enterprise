@@ -33,3 +33,4 @@ export * as manufacturingService from './manufacturingService';
 export * as bomService from './bomService';
 export * as productionPlanningService from './productionPlanningService';
 export * as qualityService from './qualityService';
+export * as scmService from './scmService';

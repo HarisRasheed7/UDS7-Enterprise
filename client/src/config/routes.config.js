@@ -347,6 +347,16 @@ export const ROUTE_CATALOG = Object.freeze([
     anyPermissions: ['quality.quality.view', 'quality.plan.manage', 'quality.inspection.execute']
   },
   {
+    path: '/supply-chain',
+    title: 'Supply Chain Management & Replenishment',
+    section: 'Operations',
+    description:
+      'Multi-location safety stock, reorder point and EOQ policies, explainable replenishment simulations, supplier scorecards, and supply risk tracking.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: ['scm.supply_chain.view', 'scm.policy.manage', 'scm.plan.run']
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',

@@ -351,6 +351,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-supply-chain',
+        label: 'Supply Chain',
+        href: '/supply-chain',
+        shortCode: 'SC',
+        description:
+          'Safety stock/EOQ replenishment policies, explainable simulation runs, supplier scorecards, and supply risk controls',
+        anyPermissions: [
+          PERMISSIONS.SCM_SUPPLY_CHAIN_VIEW,
+          PERMISSIONS.SCM_POLICY_MANAGE,
+          PERMISSIONS.SCM_PLAN_RUN
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
