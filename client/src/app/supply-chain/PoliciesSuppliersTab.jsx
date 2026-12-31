@@ -36,7 +36,7 @@ export function PoliciesSuppliersTab({
     .map((w) => ({ value: w.locationId, label: `${w.code} - ${w.name}` }));
   const supplierOptions = suppliers.map((s) => ({
     value: s.id,
-    label: `${s.supplierCode || s.supplier_code} - ${s.displayName || s.display_name || s.legalName}`
+    label: `${s.supplierCode || s.supplier_code} - ${s.name}`
   }));
 
   const [policyForm, setPolicyForm] = useState({

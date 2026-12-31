@@ -440,7 +440,7 @@ async function convertRecommendation({
             payload: {
               sourceWarehouseId,
               destinationWarehouseId: destWarehouseId,
-              transferMode: 'STANDARD',
+              transferMode: 'TWO_STEP',
               priority: rec.priority === 'CRITICAL' ? 'URGENT' : rec.priority || 'NORMAL',
               submitForApproval: false,
               notes:
@@ -679,7 +679,7 @@ async function evaluateSupplierScorecard({
     return {
       ...created,
       supplier_code: supplier.supplier_code,
-      supplier_name: supplier.display_name || supplier.legal_name
+      supplier_name: supplier.name
     };
   });
 }

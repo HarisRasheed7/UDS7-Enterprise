@@ -140,7 +140,7 @@ async function findPolicyById(client, organizationId, policyId) {
             l.code AS location_code,
             l.name AS location_name,
             s.supplier_code,
-            s.display_name AS supplier_name
+            s.name AS supplier_name
      FROM scm_replenishment_policies pol
      INNER JOIN products p ON p.organization_id = pol.organization_id AND p.id = pol.product_id
      INNER JOIN units_of_measure u ON u.organization_id = pol.organization_id AND u.id = pol.uom_id
@@ -168,7 +168,7 @@ async function listPolicies(
             l.code AS location_code,
             l.name AS location_name,
             s.supplier_code,
-            s.display_name AS supplier_name
+            s.name AS supplier_name
      FROM scm_replenishment_policies pol
      INNER JOIN products p ON p.organization_id = pol.organization_id AND p.id = pol.product_id
      INNER JOIN units_of_measure u ON u.organization_id = pol.organization_id AND u.id = pol.uom_id
@@ -283,7 +283,7 @@ async function findRunById(client, organizationId, runId) {
             u.code AS uom_code,
             l.code AS location_code,
             s.supplier_code,
-            s.display_name AS supplier_name
+            s.name AS supplier_name
      FROM scm_replenishment_recommendations rec
      INNER JOIN products p ON p.organization_id = rec.organization_id AND p.id = rec.product_id
      INNER JOIN units_of_measure u ON u.organization_id = rec.organization_id AND u.id = rec.uom_id
@@ -354,7 +354,7 @@ async function findRecommendationById(client, organizationId, recId) {
             u.code AS uom_code,
             l.code AS location_code,
             s.supplier_code,
-            s.display_name AS supplier_name
+            s.name AS supplier_name
      FROM scm_replenishment_recommendations rec
      INNER JOIN products p ON p.organization_id = rec.organization_id AND p.id = rec.product_id
      INNER JOIN units_of_measure u ON u.organization_id = rec.organization_id AND u.id = rec.uom_id
@@ -451,7 +451,7 @@ async function listSupplierScorecards(
 ) {
   const safeLimit = Math.min(Math.max(Number(limit) || 100, 1), 250);
   const { rows } = await client.query(
-    `SELECT sc.*, s.supplier_code, s.display_name AS supplier_name
+    `SELECT sc.*, s.supplier_code, s.name AS supplier_name
      FROM scm_supplier_scorecards sc
      INNER JOIN suppliers s ON s.organization_id = sc.organization_id AND s.id = sc.supplier_id
      WHERE sc.organization_id = $1
@@ -500,7 +500,7 @@ async function findRiskById(client, organizationId, riskId) {
     `SELECT r.*,
             p.sku AS product_sku,
             s.supplier_code,
-            s.display_name AS supplier_name,
+            s.name AS supplier_name,
             l.code AS location_code
      FROM scm_supply_risks r
      LEFT JOIN products p ON p.organization_id = r.organization_id AND p.id = r.product_id
@@ -523,7 +523,7 @@ async function listSupplyRisks(
     `SELECT r.*,
             p.sku AS product_sku,
             s.supplier_code,
-            s.display_name AS supplier_name,
+            s.name AS supplier_name,
             l.code AS location_code
      FROM scm_supply_risks r
      LEFT JOIN products p ON p.organization_id = r.organization_id AND p.id = r.product_id

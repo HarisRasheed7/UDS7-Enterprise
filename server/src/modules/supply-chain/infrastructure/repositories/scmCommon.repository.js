@@ -123,7 +123,7 @@ async function findWarehouseById(client, organizationId, warehouseId) {
 
 async function findSupplierById(client, organizationId, supplierId) {
   const { rows } = await client.query(
-    `SELECT id, supplier_code, legal_name, display_name, status
+    `SELECT id, supplier_code, name, lead_time_days, status
      FROM suppliers
      WHERE organization_id = $1 AND id = $2
      LIMIT 1`,
@@ -159,7 +159,7 @@ async function loadDemandSupplyMap(
             COALESCE(SUM(on_hand_qty), 0)::text AS on_hand_qty,
             COALESCE(SUM(reserved_qty), 0)::text AS reserved_qty,
             COALESCE(SUM(on_hand_qty * valuation_cost), 0)::text AS inv_value
-     FROM inventory_balances
+     FROM inventory_stock_balances
      WHERE organization_id = $1
      GROUP BY product_id, location_id`,
     [organizationId]
@@ -191,12 +191,12 @@ async function loadDemandSupplyMap(
     entry.openPoValuePkr = r.incoming_val;
   }
 
-  // 3. Authoritative Open Sales Orders Demand
+  // 3. Authoritative Open Sales Orders Demand (excluding quantity already reflected in reserved_qty)
   if (includeOpenSalesDemand) {
     const { rows: soRows } = await client.query(
       `SELECT sol.product_id,
               so.source_location_id AS location_id,
-              COALESCE(SUM(GREATEST(0, sol.ordered_qty - sol.delivered_qty - sol.cancelled_qty)), 0)::text AS open_so_qty
+              COALESCE(SUM(GREATEST(0, (sol.ordered_qty - sol.delivered_qty - sol.cancelled_qty) - GREATEST(0, sol.reserved_qty))), 0)::text AS open_so_qty
        FROM sales_order_lines sol
        INNER JOIN sales_orders so
          ON so.organization_id = sol.organization_id AND so.id = sol.sales_order_id
@@ -211,12 +211,12 @@ async function loadDemandSupplyMap(
     }
   }
 
-  // 4. Authoritative Manufacturing Component Demand
+  // 4. Authoritative Manufacturing Component Demand (excluding already reserved/issued qty)
   if (includeManufacturingDemand) {
     const { rows: mfgRows } = await client.query(
       `SELECT m.component_product_id AS product_id,
               mo.source_location_id AS location_id,
-              COALESCE(SUM(GREATEST(0, m.planned_qty - m.issued_qty)), 0)::text AS open_mfg_qty
+              COALESCE(SUM(GREATEST(0, (m.planned_qty - m.issued_qty) - GREATEST(0, m.reserved_qty))), 0)::text AS open_mfg_qty
        FROM mfg_order_material_lines m
        INNER JOIN mfg_production_orders mo
          ON mo.organization_id = m.organization_id AND mo.id = m.production_order_id
