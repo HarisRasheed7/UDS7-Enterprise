@@ -347,10 +347,11 @@
 | Phase 40 — Bill of Materials & Product Structures (`0035`) | Verified | `ADR-038`, `server/src/modules/bom/`, `client/src/app/bom/`, `test_phase_40.js` (`30/30`), `bomEngine.test.js` (`4/4`), `bomStructures.test.js` (`1/1`), `PHASE-40-VERIFICATION-REPORT.md` |
 | Phase 41 — Production Planning & Scheduling (`0036`) | Verified | `ADR-039`, `server/src/modules/production-planning/`, `client/src/app/planning/`, `test_phase_41.js` (`29/29`), `productionPlanningEngine.test.js` (`4/4`), `productionPlanning.test.js` (`1/1`), `PHASE-41-VERIFICATION-REPORT.md` |
 | Phase 42 — Quality Management (`0037`) | Verified | `ADR-040`, `server/src/modules/quality/`, `client/src/app/quality/`, `test_phase_42.js` (`29/29`), `qualityManagementEngine.test.js` (`3/3`), `qualityManagement.test.js` (`1/1`), `PHASE-42-VERIFICATION-REPORT.md` |
+| Phase 43 — Supply Chain Management (`0038`) | Verified | `ADR-041`, `server/src/modules/supply-chain/`, `client/src/app/supply-chain/`, `test_phase_43.js` (`30/30`), `supplyChainEngine.test.js` (`3/3`), `supplyChainManagement.test.js` (`1/1`), `PHASE-43-VERIFICATION-REPORT.md` |
 
 ---
 
-## 31. What Needs to Be Done Next (Phase 43: Supply Chain Management)
+## 32. What Needs to Be Done Next (Phase 44: Logistics, Delivery & Shipment Tracking)
 
-1. Proceed directly on `main` to **Phase 43 — Supply Chain Management** (`docs/PHASES.md` Phase 43, `docs/modules/23-MODULES-SPECIFICATION.md` Module 26).
-2. Implement multi-echelon replenishment, inter-warehouse replenishment suggestions, vendor lead-time & fill-rate analytics, and supply chain disruption alerts without mutating committed stock silently.
+1. Proceed directly on `main` to **Phase 44 — Logistics, delivery, and shipment tracking** (`docs/PHASES.md` Phase 44, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 26, `docs/modules/23-MODULES-SPECIFICATION.md` Module 27).
+2. Implement picking/packing/shipping status, delivery orders, carrier/route integration via framework contracts, tracking references, proof of delivery, failed delivery handling, and sales/inventory handoffs.
