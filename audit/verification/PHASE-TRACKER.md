@@ -348,10 +348,11 @@
 | Phase 41 — Production Planning & Scheduling (`0036`) | Verified | `ADR-039`, `server/src/modules/production-planning/`, `client/src/app/planning/`, `test_phase_41.js` (`29/29`), `productionPlanningEngine.test.js` (`4/4`), `productionPlanning.test.js` (`1/1`), `PHASE-41-VERIFICATION-REPORT.md` |
 | Phase 42 — Quality Management (`0037`) | Verified | `ADR-040`, `server/src/modules/quality/`, `client/src/app/quality/`, `test_phase_42.js` (`29/29`), `qualityManagementEngine.test.js` (`3/3`), `qualityManagement.test.js` (`1/1`), `PHASE-42-VERIFICATION-REPORT.md` |
 | Phase 43 — Supply Chain Management (`0038`) | Verified | `ADR-041`, `server/src/modules/supply-chain/`, `client/src/app/supply-chain/`, `test_phase_43.js` (`30/30`), `supplyChainEngine.test.js` (`3/3`), `supplyChainManagement.test.js` (`1/1`), `PHASE-43-VERIFICATION-REPORT.md` |
+| Phase 44 — Logistics, Delivery & Shipment Tracking (`0039`) | Verified | `ADR-042`, `server/src/modules/logistics/`, `client/src/app/logistics/`, `test_phase_44.js` (`29/29`), `logisticsShipmentEngine.test.js` (`2/2`), `logisticsDeliveryTracking.test.js` (`1/1`), `PHASE-44-VERIFICATION-REPORT.md` |
 
 ---
 
-## 32. What Needs to Be Done Next (Phase 44: Logistics, Delivery & Shipment Tracking)
+## 33. What Needs to Be Done Next (Phase 45: Fleet Management)
 
-1. Proceed directly on `main` to **Phase 44 — Logistics, delivery, and shipment tracking** (`docs/PHASES.md` Phase 44, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 26, `docs/modules/23-MODULES-SPECIFICATION.md` Module 27).
-2. Implement picking/packing/shipping status, delivery orders, carrier/route integration via framework contracts, tracking references, proof of delivery, failed delivery handling, and sales/inventory handoffs.
+1. Proceed directly on `main` to **Phase 45 — Fleet management** (`docs/PHASES.md` Phase 45, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 27, `docs/modules/23-MODULES-SPECIFICATION.md` Module 28).
+2. Implement vehicle records, assignments, usage, inspections, fuel/expense records, maintenance schedules, and compliance fields integrated with logistics and asset/maintenance boundaries without duplicating them.
