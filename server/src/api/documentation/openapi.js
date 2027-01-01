@@ -4333,6 +4333,83 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'Risk scan summary returned' } }
         }
+      },
+      '/logistics/overview': {
+        get: {
+          summary: 'Get logistics metrics, carriers, routes, and active shipments',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Logistics overview returned' } }
+        }
+      },
+      '/logistics/carriers': {
+        get: {
+          summary: 'List configured carriers (non-secret connector references)',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Carriers returned' } }
+        },
+        post: {
+          summary: 'Register carrier with integration framework connector key',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Carrier created' } }
+        }
+      },
+      '/logistics/shipments': {
+        get: {
+          summary: 'List shipments and delivery orders',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Shipments returned' } }
+        },
+        post: {
+          summary: 'Create full or partial delivery shipment',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Shipment created' } }
+        }
+      },
+      '/logistics/shipments/{id}/pick-pack': {
+        post: {
+          summary: 'Record pick/pack quantities before dispatch',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Pick/pack updated' } }
+        }
+      },
+      '/logistics/shipments/{id}/dispatch': {
+        post: {
+          summary:
+            'Dispatch packed shipment, post Sales Delivery/Inventory Issue & enqueue carrier outbox',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Shipment dispatched' } }
+        }
+      },
+      '/logistics/shipments/{id}/carrier-retry': {
+        post: {
+          summary: 'Retry carrier integration dispatch via outbox framework',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Carrier sync retried' } }
+        }
+      },
+      '/logistics/shipments/{id}/pod': {
+        post: {
+          summary: 'Record Proof of Delivery or Failed Delivery (SoD maker-checker)',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'POD recorded' } }
+        }
+      },
+      '/logistics/shipments/{id}/handoff-return': {
+        post: {
+          summary: 'Hand off failed delivery into formal Sales Return & restock workflow',
+          tags: ['Logistics & Delivery'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Sales return created' } }
+        }
       }
     }
   };

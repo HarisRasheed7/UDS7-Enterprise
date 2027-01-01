@@ -774,6 +774,26 @@ function buildCommandCenterCatalog() {
       href: '/supply-chain',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.SCM_PLAN_RUN
+    },
+    {
+      id: 'action-open-logistics',
+      kind: 'NAVIGATION',
+      label: 'Open Logistics & Shipments',
+      description:
+        'Manage pick/pack staging, dispatch handoffs, carrier tracking, Proof of Delivery, and returns recovery',
+      href: '/logistics',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.LOGISTICS_LOGISTICS_VIEW
+    },
+    {
+      id: 'action-create-shipment',
+      kind: 'QUICK_CREATE',
+      label: 'Create Outbound Shipment',
+      description:
+        'Stage full or partial order fulfillment shipments with route and carrier tracking',
+      href: '/logistics',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.LOGISTICS_SHIPMENT_CREATE
     }
   ];
 }
