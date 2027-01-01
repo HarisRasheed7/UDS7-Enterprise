@@ -357,6 +357,20 @@ export const ROUTE_CATALOG = Object.freeze([
     anyPermissions: ['scm.supply_chain.view', 'scm.policy.manage', 'scm.plan.run']
   },
   {
+    path: '/logistics',
+    title: 'Logistics, Delivery & Shipment Tracking',
+    section: 'Operations',
+    description:
+      'Pick/pack staging, dispatch handoffs into Sales & Inventory, carrier integration, live tracking timelines, Proof of Delivery, and failed delivery return recovery.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: [
+      'logistics.logistics.view',
+      'logistics.shipment.create',
+      'logistics.shipment.dispatch'
+    ]
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',

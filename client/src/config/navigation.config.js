@@ -365,6 +365,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-logistics',
+        label: 'Logistics & Delivery',
+        href: '/logistics',
+        shortCode: 'LG',
+        description:
+          'Pick/pack shipments, dispatch handoffs, carrier sync & retries, tracking timelines, Proof of Delivery, and return recovery',
+        anyPermissions: [
+          PERMISSIONS.LOGISTICS_LOGISTICS_VIEW,
+          PERMISSIONS.LOGISTICS_SHIPMENT_CREATE,
+          PERMISSIONS.LOGISTICS_SHIPMENT_DISPATCH
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',
