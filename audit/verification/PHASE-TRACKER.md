@@ -349,10 +349,11 @@
 | Phase 42 — Quality Management (`0037`) | Verified | `ADR-040`, `server/src/modules/quality/`, `client/src/app/quality/`, `test_phase_42.js` (`29/29`), `qualityManagementEngine.test.js` (`3/3`), `qualityManagement.test.js` (`1/1`), `PHASE-42-VERIFICATION-REPORT.md` |
 | Phase 43 — Supply Chain Management (`0038`) | Verified | `ADR-041`, `server/src/modules/supply-chain/`, `client/src/app/supply-chain/`, `test_phase_43.js` (`30/30`), `supplyChainEngine.test.js` (`3/3`), `supplyChainManagement.test.js` (`1/1`), `PHASE-43-VERIFICATION-REPORT.md` |
 | Phase 44 — Logistics, Delivery & Shipment Tracking (`0039`) | Verified | `ADR-042`, `server/src/modules/logistics/`, `client/src/app/logistics/`, `test_phase_44.js` (`29/29`), `logisticsShipmentEngine.test.js` (`2/2`), `logisticsDeliveryTracking.test.js` (`1/1`), `PHASE-44-VERIFICATION-REPORT.md` |
+| Phase 45 — Fleet Management (`0040`) | Verified | `ADR-043`, `server/src/modules/fleet/`, `client/src/app/fleet/`, `test_phase_45.js` (`29/29`), `fleetOperationsEngine.test.js` (`2/2`), `fleetOperationsCompliance.test.js` (`1/1`), `PHASE-45-VERIFICATION-REPORT.md` |
 
 ---
 
-## 33. What Needs to Be Done Next (Phase 45: Fleet Management)
+## 34. What Needs to Be Done Next (Phase 46: Asset Management)
 
-1. Proceed directly on `main` to **Phase 45 — Fleet management** (`docs/PHASES.md` Phase 45, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 27, `docs/modules/23-MODULES-SPECIFICATION.md` Module 28).
-2. Implement vehicle records, assignments, usage, inspections, fuel/expense records, maintenance schedules, and compliance fields integrated with logistics and asset/maintenance boundaries without duplicating them.
+1. Proceed directly on `main` to **Phase 46 — Asset management** (`docs/PHASES.md` Phase 46, `docs/PRD/Master_ERP_Web_Platform_PRD_100plus_pages.md` Sec 28, `docs/modules/23-MODULES-SPECIFICATION.md` Module 29).
+2. Implement asset register, ownership/location, assignment, acquisition, depreciation handoff via approved accounting posting rules, transfer, impairment/disposal, and lifecycle custody controls integrated with Fleet and Accounting without duplication.

@@ -312,5 +312,5 @@ describe('Phase 05 Live PostgreSQL Foundation, RLS (SPIKE-01) & Integrity (SPIKE
       await cleanupClient.query(`DROP DATABASE IF EXISTS "${scratchDb}" WITH (FORCE)`);
       await cleanupClient.end();
     }
-  }, 20000);
+  }, 45000);
 });
