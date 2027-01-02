@@ -43,6 +43,7 @@ const { registerProductionPlanningRoutes } = require('./modules/production-plann
 const { registerQualityRoutes } = require('./modules/quality');
 const { registerScmRoutes } = require('./modules/supply-chain');
 const { registerLogisticsRoutes } = require('./modules/logistics');
+const { registerFleetRoutes } = require('./modules/fleet');
 const { TenantCache } = require('./tenancy');
 const { OperationalTelemetryTracker, registerResponseTelemetry } = require('./observability');
 const {
@@ -296,6 +297,11 @@ function createServerApp(options = {}) {
         tenantCache
       });
       await registerLogisticsRoutes(v1, {
+        config,
+        pool: options.dbPool || null,
+        tenantCache
+      });
+      await registerFleetRoutes(v1, {
         config,
         pool: options.dbPool || null,
         tenantCache

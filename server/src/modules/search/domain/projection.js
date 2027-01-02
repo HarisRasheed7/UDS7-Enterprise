@@ -794,6 +794,25 @@ function buildCommandCenterCatalog() {
       href: '/logistics',
       sectionLabel: 'Quick Create',
       requiredPermission: PERMISSIONS.LOGISTICS_SHIPMENT_CREATE
+    },
+    {
+      id: 'action-open-fleet',
+      kind: 'NAVIGATION',
+      label: 'Open Fleet Management',
+      description:
+        'Manage vehicles, jurisdiction compliance, drivers, trips, fuel logs, inspections, maintenance schedules, and PKR fleet costs',
+      href: '/fleet',
+      sectionLabel: 'Operations',
+      requiredPermission: PERMISSIONS.FLEET_FLEET_VIEW
+    },
+    {
+      id: 'action-register-vehicle',
+      kind: 'QUICK_CREATE',
+      label: 'Register Fleet Vehicle',
+      description: 'Add a vehicle to the fleet registry with home depot and compliance rules',
+      href: '/fleet',
+      sectionLabel: 'Quick Create',
+      requiredPermission: PERMISSIONS.FLEET_VEHICLE_MANAGE
     }
   ];
 }

@@ -4410,6 +4410,88 @@ function buildOpenApiSpec() {
           security: [{ bearerAuth: [] }, { cookieAuth: [] }],
           responses: { 200: { description: 'Sales return created' } }
         }
+      },
+      '/fleet/overview': {
+        get: {
+          summary:
+            'Get fleet KPIs, vehicles, jurisdiction compliance, drivers, trips, fuel, and maintenance',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Fleet overview returned' } }
+        }
+      },
+      '/fleet/compliance-rules': {
+        get: {
+          summary: 'List jurisdiction compliance rules',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Compliance rules returned' } }
+        },
+        post: {
+          summary: 'Configure jurisdiction compliance rule',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Compliance rule created' } }
+        }
+      },
+      '/fleet/vehicles': {
+        get: {
+          summary: 'List vehicles with jurisdiction compliance status',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Vehicles returned' } }
+        },
+        post: {
+          summary: 'Register fleet vehicle linked to location/asset reference',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Vehicle created' } }
+        }
+      },
+      '/fleet/trips': {
+        get: {
+          summary: 'List trips with sensitive GPS location masking when unprivileged',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Trips returned' } }
+        },
+        post: {
+          summary:
+            'Plan or dispatch fleet trip enforcing jurisdiction compliance and odometer check',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Trip created' } }
+        }
+      },
+      '/fleet/fuel-expenses/{id}/decision': {
+        post: {
+          summary: 'Approve or reject submitted fleet fuel/operating expense (SoD maker-checker)',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Expense decision applied' } }
+        }
+      },
+      '/fleet/maintenance-schedules': {
+        get: {
+          summary: 'List preventive and corrective fleet maintenance schedules',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'Maintenance schedules returned' } }
+        },
+        post: {
+          summary: 'Schedule fleet preventive or corrective maintenance',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 201: { description: 'Maintenance scheduled' } }
+        }
+      },
+      '/fleet/utilization-costs/export.csv': {
+        get: {
+          summary: 'Export fleet utilization, fuel efficiency, and PKR cost rollup as CSV',
+          tags: ['Fleet Management'],
+          security: [{ bearerAuth: [] }, { cookieAuth: [] }],
+          responses: { 200: { description: 'CSV report exported' } }
+        }
       }
     }
   };
