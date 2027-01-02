@@ -379,6 +379,20 @@ export const NAVIGATION_SECTIONS = Object.freeze([
         requiresOrg: true
       },
       {
+        id: 'nav-fleet',
+        label: 'Fleet Management',
+        href: '/fleet',
+        shortCode: 'FL',
+        description:
+          'Vehicles, jurisdiction compliance, driver assignments, trip odometer tracking, fuel/expenses, inspections & preventive maintenance',
+        anyPermissions: [
+          PERMISSIONS.FLEET_FLEET_VIEW,
+          PERMISSIONS.FLEET_VEHICLE_MANAGE,
+          PERMISSIONS.FLEET_TRIP_MANAGE
+        ],
+        requiresOrg: true
+      },
+      {
         id: 'nav-master-data',
         label: 'Master Data Hub',
         href: '/master-data',

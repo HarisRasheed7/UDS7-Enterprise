@@ -371,6 +371,16 @@ export const ROUTE_CATALOG = Object.freeze([
     ]
   },
   {
+    path: '/fleet',
+    title: 'Fleet Management',
+    section: 'Operations',
+    description:
+      'Vehicle registry, configurable jurisdiction compliance, restricted driver/location controls, trip mileage, fuel & operating costs in PKR, inspections & maintenance schedules.',
+    requiresAuth: true,
+    requiresOrg: true,
+    anyPermissions: ['fleet.fleet.view', 'fleet.vehicle.manage', 'fleet.trip.manage']
+  },
+  {
     path: '/modules/inventory',
     title: 'Inventory & Stock',
     section: 'Operations',
