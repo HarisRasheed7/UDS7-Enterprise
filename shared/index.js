@@ -63,6 +63,7 @@ const productionPlanningSchemas = require('./contracts/productionPlanningSchemas
 const qualitySchemas = require('./contracts/qualitySchemas');
 const scmSchemas = require('./contracts/scmSchemas');
 const logisticsSchemas = require('./contracts/logisticsSchemas');
+const fleetSchemas = require('./contracts/fleetSchemas');
 
 module.exports = {
   HTTP_STATUS,
@@ -125,5 +126,6 @@ module.exports = {
   ...productionPlanningSchemas,
   ...qualitySchemas,
   ...scmSchemas,
-  ...logisticsSchemas
+  ...logisticsSchemas,
+  ...fleetSchemas
 };
